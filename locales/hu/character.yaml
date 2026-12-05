@@ -35,8 +35,10 @@ population_groups_of_16: Népesség / 16 fős csoportok
 movement: Mozgás
 optional_override: Ürítsd ki a mezőt a telepített modul alapértékének használatához. A megadott érték erre a karakterre érvényes.
 module_setting: Modulbeállítás
+launcher_setting: Indító beállítása
 optional_vanilla: Hagyja üresen a mezőt a játék viselkedéséhez. A megadott érték erre a karakterre vonatkozik.
 vanilla_value: '{{value}} (eredeti)'
+default_value: '{{value}} (alapértelmezett)'
 custom: Saját értékek
 percentages: Százalékok
 combined_rule: Összetett szabály

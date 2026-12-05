@@ -35,8 +35,10 @@ population_groups_of_16: Nüfus / 16 kişilik gruplar
 movement: Hareket
 optional_override: Kurulu modülün varsayılanını kullanmak için alanı boş bırak. Girilen değer bu karaktere uygulanır.
 module_setting: Modül ayarı
+launcher_setting: Başlatıcı ayarını kullan
 optional_vanilla: Oyunun davranışı için bu alanı boş bırakın. Girilen değer bu karaktere uygulanır.
 vanilla_value: '{{value}} (orijinal)'
+default_value: '{{value}} (varsayılan)'
 custom: Özel değerler
 percentages: Yüzdeler
 combined_rule: Birleşik kural

@@ -230,9 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: "Arab kardforgató: kezdeti szerep"
 AIVTroops_Movement_ArabianSwordsman: "Arab kardforgató: mozgás"
 AIVTroops_InitialRole_FireThrower: "Tűzhajító: kezdeti szerep"
 AIVTroops_Movement_FireThrower: "Tűzhajító: mozgás"
-AICTactics_PatrolOrders: Járőrcsoportok parancsai
-AICTactics_PatrolFormation: Járőralakzat
-AICTactics_PatrolSpacing: Járőrtávolság
+AICTactics_PatrolMode: Járőrmód
 BuildingRepairInterval: Épületjavítási időköz (mp)
 BuildingRepairMinimumGold: Épületjavításhoz szükséges arany
 RecruitPolicy: Toborzási szabály
@@ -253,41 +251,41 @@ ActualSiegeResourcePayment: Ostromgépek nyersanyagköltségének fizetése
 CoordinatedSiegeHarassment: Összehangolt ostromtűz
 SiegeHarassMinEngines: Zaklató ostromgépek minimális száma
 LargerSiegeForces: Nagyobb ostromsereg
-SiegeForceMax: Rohamozó ostromgépek legnagyobb száma
 AICTactics_SiegeTowerCrew: Ostromtorony legénysége
-AICTactics_PatrolExtraGroups: További támadó járőrök
-AICTactics_PatrolMinSize: Járőr minimális létszáma
-AICTactics_PatrolRadius: Járőrözési sugár (mező)
-AICTactics_SiegeScreen: Ostromkíséret parancsai
-AICTactics_SiegeScreenForward: Ostromkíséret előretartása (mező)
-AICTactics_SiegeScreenExtraGroups: További ostromkísérő csapatok
+AICTactics_BuildingParts: Épületrész
+AICTactics_PatrolExtraGroups: Extra járőrcsoportok
+AICTactics_PatrolMinSize: Minimális csoportméret
+AICTactics_PatrolRadius: Gyűrűtávolság (mező)
+AICTactics_SiegeScreen: Ostromvédelmi kíséret
+AICTactics_SiegeScreenForward: Ostromvédelmi előretolás
+AICTactics_SiegeScreenExtraGroups: Extra ostromvédelmi csoportok
 AttackPreparation: Támadás előkészítése
 AttackTargetPolicy: Támadási cél kiválasztása
 AttackTargetCommitment: Támadási cél megtartása
 AttackActivation: Támadás indítása
 ProvocationRules: Provokációs küszöbök
-AICTactics_LordHuntRetarget: Menekülő lord üldözése
-AICTactics_LordHuntSiege: Ostromcél üldözéskor
-AICTactics_LordHuntSwitchPercent: Üldözési célváltási küszöb (%)
-AICTactics_LordHuntShare: A lordot üldöző csapatok aránya (%)
-AICTactics_LordHuntSplitShare: Az üldöző különítmény aránya (%)
-AICTactics_AllyRelief: Csapatok küldése a szövetségeseknek
-AICTactics_AllyGoods: Áruk küldése a szövetségeseknek
-AICTactics_AllyGoldKeep: Szövetségesek segítésekor megtartott arany
-AICTactics_AllyRecruitGoldBuffer: Toborzáshoz kérhető többletarany
-AICTactics_AllyGoldSharePercent: Fölös aranyból a szövetségesek része (%)
-AICTactics_AllyMonthlyGivePercent: Havi segélykeret (%)
-AICTactics_AllyArmySharePercent: Szövetségeseknek küldött seregrész (%)
-AICTactics_AllyReliefGates: Szövetséges kapuk megnyitása a segítségnek
-AICTactics_AllyReliefKeep: Segítség állomásoztatása a szövetséges vártornyokon
-AICTactics_AllyReliefMinMonths: A segítség legrövidebb tartózkodása (hónap)
-AICTactics_AllyReliefMaxMonths: 'A segítség leghosszabb tartózkodása (hónap)'
-AICTactics_AllyReliefEnds: 'A segítség hazatér, ha'
-AICTactics_AllyReliefEnds_Threatened: 'Saját otthona veszélyben'
-AICTactics_AllyReliefEnds_WaveReady: 'Saját támadása vagy következő hulláma kész'
-AICTactics_AllyReliefEnds_AllyCalm: 'Nyugalom a szövetségesnél'
-AICTactics_AllyReliefTopUp: 'A segítség feltöltése új újoncokkal'
-AICTactics_AllyReliefPauseMonths: 'Szünet a segítség után (hónap)'
+AICTactics_LordHuntRetarget: Bujkáló lord követése
+AICTactics_LordHuntSiege: Ostromcél megosztáskor
+AICTactics_LordHuntShare: Lordvadász-arány (%)
+AICTactics_LordHuntSplitShare: Megosztási arány (%)
+AICTactics_LordHuntBreachBuildings: Épületrész áttörés után
+AICTactics_AllyRelief: Szövetségesi csapatsegítség
+AICTactics_AllyGoods: Szövetségesi javak és arany
+AICTactics_AllyGoldKeep: Aranytartalék
+AICTactics_AllyRecruitGoldBuffer: Toborzási aranypuffer
+AICTactics_AllyGoldSharePercent: Felesleges arany (%)
+AICTactics_AllyMonthlyGivePercent: Havi adománykorlát (%)
+AICTactics_AllyArmySharePercent: Segédcsapat-arány (%)
+AICTactics_AllyReliefGates: Szövetséges kapuházak nyitása
+AICTactics_AllyReliefKeep: Szövetséges lakótornyon
+AICTactics_AllyReliefMinMonths: Min. segítségidő (hónap)
+AICTactics_AllyReliefMaxMonths: Max. segítségidő (hónap)
+AICTactics_AllyReliefEnds: Segítség visszatér, ha
+AICTactics_AllyReliefEnds_Threatened: Saját vár veszélyben
+AICTactics_AllyReliefEnds_WaveReady: Saját támadás kész
+AICTactics_AllyReliefEnds_AllyCalm: Szövetséges nyugodt
+AICTactics_AllyReliefTopUp: Segédcsapat feltöltése
+AICTactics_AllyReliefPauseMonths: Szünet segítség után (hónap)
 Tunneler: Alagútásó
 ProvocationRules_ThreatPower: Fenyegetés ereje
 ProvocationRules_CombatTicks: Harc hossza (tick)
@@ -296,6 +294,8 @@ ProvocationRules_WindowTicks: Időablak (tick)
 AttackTargetPolicy_Choice: Ellenfél
 AttackTargetPolicy_UntilDefeated: Legyőzésig
 AttackTargetPolicy_Provocation: Provokációs küszöbök
+KeepTarget: Cél megtartása
+TargetChoice_Fallback: Ha senki sem támadott
 RaidFocus_Food: Élelem (%)
 RaidFocus_Industry: Ipar (%)
 RaidFocus_HighValue: Értékes épületek (%)

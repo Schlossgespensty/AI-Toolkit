@@ -63,10 +63,9 @@ dig: Creuser
 hold: Tenir la position
 patrol: Patrouiller
 Native: Natif
-AllGroups: Tous les groupes
-Wing: Aile
-Mirror: Miroir
-Routes: Itinéraires distincts
+PatrolVanilla: Un groupe
+PatrolSpread: Répartis autour du château
+PatrolRoutes: Itinéraires malins
 EngineApproach: Devant les engins de siège
 HidingCastle: Château refuge
 HomeCastle: Château d’origine
@@ -84,6 +83,7 @@ DuringAttack: Pendant l’attaque
 Default: Par défaut
 PerAttack: Pour une attaque
 UntilDefeated: Jusqu’à la défaite
+SwitchDuringAttack: Peut changer pendant l’attaque
 Immediate: Immédiat
 AfterProvocation: Après provocation
 Dynamic: Dynamique

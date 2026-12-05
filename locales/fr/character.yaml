@@ -35,8 +35,10 @@ population_groups_of_16: Population / groupes de 16
 movement: Déplacement
 optional_override: Effacez ce champ pour utiliser la valeur par défaut du module installé. Une valeur saisie s’applique à ce personnage.
 module_setting: Réglage du module
+launcher_setting: Utiliser le réglage du lanceur
 optional_vanilla: Laissez ce champ vide pour le comportement du jeu. Une valeur saisie s’applique à ce personnage.
 vanilla_value: '{{value}} (vanilla)'
+default_value: '{{value}} (par défaut)'
 custom: Valeurs propres
 percentages: Pourcentages
 combined_rule: Règle combinée

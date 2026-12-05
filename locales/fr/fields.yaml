@@ -230,9 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: 'Épéiste arabe : rôle initial'
 AIVTroops_Movement_ArabianSwordsman: 'Épéiste arabe : déplacement'
 AIVTroops_InitialRole_FireThrower: 'Lanceur de feu : rôle initial'
 AIVTroops_Movement_FireThrower: 'Lanceur de feu : déplacement'
-AICTactics_PatrolOrders: Ordres des groupes de patrouille
-AICTactics_PatrolFormation: Formation de patrouille
-AICTactics_PatrolSpacing: Espacement des patrouilles
+AICTactics_PatrolMode: Mode de patrouille
 BuildingRepairInterval: Intervalle de réparation des bâtiments (s)
 BuildingRepairMinimumGold: Or minimal pour réparer les bâtiments
 RecruitPolicy: Règle de recrutement
@@ -253,41 +251,41 @@ ActualSiegeResourcePayment: Payer les engins de siège en ressources
 CoordinatedSiegeHarassment: Tirs de harcèlement coordonnés
 SiegeHarassMinEngines: Nombre minimal d’engins de harcèlement
 LargerSiegeForces: Forces de siège renforcées
-SiegeForceMax: Maximum d’engins de siège à l’assaut
 AICTactics_SiegeTowerCrew: Équipage de tour de siège
-AICTactics_PatrolExtraGroups: Patrouilles d’attaque supplémentaires
-AICTactics_PatrolMinSize: Taille minimale d’une patrouille
-AICTactics_PatrolRadius: Rayon de patrouille (cases)
-AICTactics_SiegeScreen: Ordres de l’escorte de siège
-AICTactics_SiegeScreenForward: Avance de l’escorte de siège (cases)
-AICTactics_SiegeScreenExtraGroups: Groupes d’escorte de siège supplémentaires
+AICTactics_BuildingParts: Part des bâtiments
+AICTactics_PatrolExtraGroups: Groupes de patrouille en plus
+AICTactics_PatrolMinSize: Taille minimale de groupe
+AICTactics_PatrolRadius: Distance de l’anneau (cases)
+AICTactics_SiegeScreen: Escorte de défense de siège
+AICTactics_SiegeScreenForward: Avance de défense de siège
+AICTactics_SiegeScreenExtraGroups: Groupes de défense en plus
 AttackPreparation: Préparation de l’attaque
 AttackTargetPolicy: Règle de ciblage des attaques
 AttackTargetCommitment: Maintien de la cible d’attaque
 AttackActivation: Déclenchement de l’attaque
 ProvocationRules: Seuils de provocation
-AICTactics_LordHuntRetarget: Poursuivre le seigneur en fuite
-AICTactics_LordHuntSiege: Cible du siège pendant la poursuite
-AICTactics_LordHuntSwitchPercent: Seuil de changement de cible en poursuite (%)
-AICTactics_LordHuntShare: Troupes envoyées poursuivre le seigneur (%)
-AICTactics_LordHuntSplitShare: Part du détachement de poursuite (%)
-AICTactics_AllyRelief: Envoyer des troupes aider les alliés
-AICTactics_AllyGoods: Fournir des marchandises aux alliés
-AICTactics_AllyGoldKeep: Réserve d’or pour l’aide aux alliés
-AICTactics_AllyRecruitGoldBuffer: Or supplémentaire à demander pour le recrutement
-AICTactics_AllyGoldSharePercent: Part de l’or disponible pour les alliés (%)
-AICTactics_AllyMonthlyGivePercent: Budget mensuel d’aide (%)
-AICTactics_AllyArmySharePercent: Part de l’armée envoyée en renfort (%)
-AICTactics_AllyReliefGates: Ouvrir les portes alliées aux renforts
-AICTactics_AllyReliefKeep: Poster les renforts sur les donjons alliés
-AICTactics_AllyReliefMinMonths: Durée minimale du renfort (mois)
-AICTactics_AllyReliefMaxMonths: 'Durée maximale du renfort (mois)'
-AICTactics_AllyReliefEnds: 'Le renfort rentre quand'
-AICTactics_AllyReliefEnds_Threatened: 'Son propre domaine menacé'
-AICTactics_AllyReliefEnds_WaveReady: 'Sa propre attaque ou vague suivante prête'
-AICTactics_AllyReliefEnds_AllyCalm: 'Allié tranquille'
-AICTactics_AllyReliefTopUp: 'Compléter le renfort avec les nouvelles recrues'
-AICTactics_AllyReliefPauseMonths: 'Pause après un renfort (mois)'
+AICTactics_LordHuntRetarget: Suivre le seigneur caché
+AICTactics_LordHuntSiege: Cible du siège divisé
+AICTactics_LordHuntShare: Part de chasse au seigneur (%)
+AICTactics_LordHuntSplitShare: Part du détachement (%)
+AICTactics_LordHuntBreachBuildings: Part des bâtiments après brèche
+AICTactics_AllyRelief: Renforts aux alliés
+AICTactics_AllyGoods: Biens et or aux alliés
+AICTactics_AllyGoldKeep: Réserve d’or
+AICTactics_AllyRecruitGoldBuffer: Marge d’or de recrutement
+AICTactics_AllyGoldSharePercent: Or excédentaire (%)
+AICTactics_AllyMonthlyGivePercent: Plafond mensuel de dons (%)
+AICTactics_AllyArmySharePercent: Part de l’armée de renfort (%)
+AICTactics_AllyReliefGates: Ouvrir les corps de garde alliés
+AICTactics_AllyReliefKeep: Poster sur le donjon allié
+AICTactics_AllyReliefMinMonths: Durée min. des renforts (mois)
+AICTactics_AllyReliefMaxMonths: Durée max. des renforts (mois)
+AICTactics_AllyReliefEnds: Les renforts rentrent si
+AICTactics_AllyReliefEnds_Threatened: Propre château menacé
+AICTactics_AllyReliefEnds_WaveReady: Propre attaque prête
+AICTactics_AllyReliefEnds_AllyCalm: Allié au calme
+AICTactics_AllyReliefTopUp: Compléter les renforts
+AICTactics_AllyReliefPauseMonths: Pause après renforts (mois)
 Tunneler: Tunnelier
 ProvocationRules_ThreatPower: Puissance de menace
 ProvocationRules_CombatTicks: Durée du combat (ticks)
@@ -296,6 +294,8 @@ ProvocationRules_WindowTicks: Fenêtre de temps (ticks)
 AttackTargetPolicy_Choice: Adversaire
 AttackTargetPolicy_UntilDefeated: Jusqu’à la défaite
 AttackTargetPolicy_Provocation: Seuils de provocation
+KeepTarget: Garder la cible
+TargetChoice_Fallback: Sans agresseur
 RaidFocus_Food: Nourriture (%)
 RaidFocus_Industry: Industrie (%)
 RaidFocus_HighValue: Bâtiments précieux (%)

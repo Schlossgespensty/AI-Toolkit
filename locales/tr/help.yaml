@@ -759,6 +759,11 @@ AttackTargetCommitment: Bu lordun seçilen rakipte ne kadar kaldığı. Eski ala
 AttackTargetCommitment_Default: Oyundaki gibi ya da hedef kuralının dediği gibi.
 AttackTargetCommitment_PerAttack: Tüm saldırı boyunca tek rakipte kalır.
 AttackTargetCommitment_UntilDefeated: O oyuncu yenilene kadar tek rakipte kalır.
+KeepTarget: Bu lordun seçilen rakipte ne kadar kaldığı.
+KeepTarget_SwitchDuringAttack: Oyun saldırı sırasında başka bir rakip seçebilir.
+KeepTarget_PerAttack: Tüm saldırı boyunca tek rakipte kalır.
+KeepTarget_UntilDefeated: O oyuncu yenilene kadar tek rakipte kalır.
+TargetChoice_Fallback: Kimse bu lorda saldırmadığı sürece hedef.
 AttackActivation: Bu lordun ne zaman saldırmaya başladığı.
 AttackActivation_Immediate: Oyundaki gibi saldırır ve akın eder.
 AttackActivation_AfterProvocation: Bir oyuncu askerlerine zarar verene kadar saldırı ya da akın yok; sonra maçın sonuna kadar.
@@ -794,60 +799,57 @@ ActualSiegeResourcePayment: Kuşatma araçları inşa edilmeden önce malzeme ve
 CoordinatedSiegeHarassment: Kuşatma araçlarını toplar ve ulaşılabilir hedeflere birlikte gönderir.
 SiegeHarassMinEngines: Taciz grubu yola çıkmadan önce hazır kuşatma aracı sayısı. Eşgüdümlü kuşatma tacizi gerekir.
 LargerSiegeForces: Boşta mühendis kaldıkça daha fazla kuşatma aracı yapar.
-SiegeForceMax: 'Aynı anda en fazla kuşatma aracı. 0: boştaki mühendislerin izin verdiği kadar. Daha büyük kuşatma kuvveti gerekir.'
-AICTactics_PatrolOrders: Hangi devriye gruplarının saldırıya katıldığı.
-AICTactics_PatrolOrders_Native: 'Oyundaki gibi: yalnızca ilk devriye grubu saldırıya katılır.'
-AICTactics_PatrolOrders_AllGroups: Her devriye grubu saldırıya katılır.
-AICTactics_PatrolFormation: İlkinden sonraki devriye gruplarının nereye gittiği. Tüm gruplar gerekir.
-AICTactics_PatrolFormation_Native: Her grup kendi yolunu bulur, oyundaki gibi.
-AICTactics_PatrolFormation_Wing: İlk grubun yanında bir hat halinde.
-AICTactics_PatrolFormation_Mirror: Hedef kalenin iç kulesinin öbür yanında.
-AICTactics_PatrolFormation_Routes: Hedef kalenin çevresinde ve önünde.
-AICTactics_PatrolSpacing: Kanat ve Ayna düzeninde devriye grupları arasındaki kare sayısı.
-AICTactics_PatrolExtraGroups: Saldırı sırasında ayrılan ek devriye grupları. 0 lordun kendi gruplarını korur.
-AICTactics_PatrolMinSize: Bir bölünmenin bırakabileceği en küçük grup. Ek devriye ve eskort gruplarına uygulanır.
-AICTactics_PatrolRadius: Ayrı rotalar halkasının hedef kaleye uzaklığı. 12 oyunun devriye halkasıdır.
-AICTactics_SiegeScreen: Kuşatma sırasında kuşatma eskortunun durduğu yer.
-AICTactics_SiegeScreen_Native: Kuşatma eskortu oyundaki gibi toplanır.
-AICTactics_SiegeScreen_EngineApproach: Kuşatma eskortu çalışan kuşatma araçlarının önünde durur.
-AICTactics_SiegeScreenForward: Yakın dövüş eskortunun durduğu, araçların önündeki kare sayısı. Kuşatma araçlarının önü gerekir.
-AICTactics_SiegeScreenExtraGroups: Her biri kendi aracında ek eskort grupları. 0 lordun kendi gruplarını korur. Kuşatma araçlarının önü gerekir.
-AICTactics_SiegeTowerCrew: Eskort askerlerinin kuşatma kulelerine binip binmediği.
-AICTactics_SiegeTowerCrew_true: Eskort askerleri bu lordun kuşatma kulelerine biner.
-AICTactics_SiegeTowerCrew_false: Oyundaki gibi.
-AICTactics_LordHuntRetarget: Bu lordun bir müttefik kalesinde saklanan insan lordu takip edip etmediği.
-AICTactics_LordHuntRetarget_true: Lordun saklandığı kaleyi kuşatır.
-AICTactics_LordHuntRetarget_false: 'Oyundaki gibi: lordun kendi kalesine saldırır.'
-AICTactics_LordHuntSiege: Ordu bölündüğünde tam kuşatmanın hangi kaleye gittiği. Kaçan lordu takip et gerekir.
-AICTactics_LordHuntSiege_HidingCastle: Tam kuşatma lordun saklandığı kaleye gider.
-AICTactics_LordHuntSiege_HomeCastle: Tam kuşatma lordun kendi kalesine gider.
-AICTactics_LordHuntSwitchPercent: Saldırıda kaleyi yalnızca ordunun bu yüzdesi kaldıysa değiştirir. Kaçan lordu takip et gerekir.
-AICTactics_LordHuntShare: 'Yol açıldığında insan lorda giden ordu yüzdesi. 0: av yok, oyundaki gibi.'
-AICTactics_LordHuntSplitShare: Tam kuşatma almayan kaleye gönderilen ordu yüzdesi. Kaçan lordu takip et gerekir.
-AICTactics_AllyRelief: Bu lordun müttefiklere askerle yardım edip etmediği.
-AICTactics_AllyRelief_true: Boştaki saldırı ordusunun bir kısmını saldırı altındaki müttefike ve bir insan müttefik istediğinde gönderir.
-AICTactics_AllyRelief_false: 'Oyundaki gibi: istediğinizde tüm saldırı askerleri, yapay zekâ müttefiklerine hiçbir şey.'
-AICTactics_AllyArmySharePercent: Yardım olarak gönderilen boştaki saldırı ordusu yüzdesi. 0 istense de kimseyi göndermez. Müttefiklere birlik gönder gerekir.
-AICTactics_AllyReliefMinMonths: 'Müttefik sakinleşince yardımın en az kaldığı ay. 0: sakin bir aydan sonra eve döner. Müttefiklere birlik gönder gerekir.'
-AICTactics_AllyReliefMaxMonths: 'Yardımın en geç eve döndüğü ay. Müttefiklere birlik gönder gerekir.'
-AICTactics_AllyReliefEnds: 'Yardımı eve getiren olaylar. Müttefik kaybedildiğinde ya da lordu öldüğünde, yol kalmadığında ve azami süreden sonra da döner; hiçbiri işaretli değilse yalnızca o zaman. Müttefiklere birlik gönder gerekir.'
-AICTactics_AllyReliefEnds_Threatened: 'Kendi yurdu tehdit altında.'
-AICTactics_AllyReliefEnds_WaveReady: 'Kendi saldırısı başlar ya da sonraki dalgası hazırdır.'
-AICTactics_AllyReliefEnds_AllyCalm: 'Müttefik bir aydır sakin ve asgari süre doldu.'
-AICTactics_AllyReliefTopUp: 'Yeni askerlerin yardıma katılıp katılmadığı. Müttefiklere birlik gönder gerekir.'
-AICTactics_AllyReliefTopUp_true: 'Gelen askerler yardımı ordu payına kadar tamamlar.'
-AICTactics_AllyReliefTopUp_false: 'Tek grup, yola çıkıştaki pay; sonraki askerler evde kalır.'
-AICTactics_AllyReliefPauseMonths: 'Bir yardımdan sonra bu lordun istenmeden yeniden yardım etmediği ay. Müttefiklere birlik gönder gerekir.'
-AICTactics_AllyReliefGates: Müttefikin kapılarının bu lordun yardımına açılıp açılmadığı. Müttefiklere birlik gönder gerekir.
-AICTactics_AllyReliefGates_true: Müttefikin kapalı kapısı yardıma açılır.
-AICTactics_AllyReliefGates_false: Kapılar olduğu gibi kalır.
-AICTactics_AllyReliefKeep: Bu lordun yardımının durduğu yer. Müttefiklere birlik gönder gerekir.
-AICTactics_AllyReliefKeep_true: Müttefikin iç kulesinde, oyunun yardımı gibi.
-AICTactics_AllyReliefKeep_false: İç kulenin girişinde.
-AICTactics_AllyGoods: Bu lordun müttefiklerle mal ve altın paylaşıp paylaşmadığı.
-AICTactics_AllyGoods_true: Yapay zekâ müttefikleriyle mal ve altın takas eder, isteyen insan müttefike altın gönderir.
-AICTactics_AllyGoods_false: Oyundaki gibi.
-AICTactics_AllyGoldKeep: Bu lordun bir şey vermeden önce, istense bile, elinde tuttuğu altın. Müttefiklere malzeme gönder gerekir.
-AICTactics_AllyRecruitGoldBuffer: Zayıf ya da tehdit altındayken müttefikler ona asker alma altın eşiği artı bu kadar altın verir. Müttefiklere malzeme gönder gerekir.
-AICTactics_AllyGoldSharePercent: Artan altınının istenmeden hediyeye eklenen yüzdesi. 0 hiçbir şey eklemez. Müttefiklere malzeme gönder gerekir.
-AICTactics_AllyMonthlyGivePercent: 'Altın dahil her maldan ayda verdiği yüzde. 100: aylık sınır yok. Müttefiklere malzeme gönder gerekir.'
+AICTactics_PatrolMode: Saldırı devriye gruplarının gedik açılmadan önce hedef kale çevresinde nasıl hareket edeceği.
+AICTactics_PatrolMode_Vanilla: 'Oyun davranışı: yalnızca ilk devriye grubu gider, diğer devriye ayarları işlemez.'
+AICTactics_PatrolMode_Spread: Tüm devriye grupları kale çevresine eşit yayılır ve aynı yönde döner.
+AICTactics_PatrolMode_Routes: Gruplar iki yönde döner, cepheyi tarar ve takılan yerleri dolaşır.
+AICTactics_PatrolExtraGroups: Asker eklemeden devriye birliklerini bu kadar fazla gruba böler. Her grup en az Asgari grup boyutunu korudukça yeni grup ayrılır; ilk grup hep devriye gezer.
+AICTactics_PatrolMinSize: Ek devriye veya kuşatma savunması grupları bölünürken her grupta kalması gereken en az asker sayısı.
+AICTactics_PatrolRadius: Devriyelerin hedefin sur, kule ve sur kapılarının ne kadar dışında döneceği.
+AICTactics_SiegeScreen: Sur saldırısından önce kuşatma araçları çalışırken kuşatma savunması gruplarının nerede duracağı.
+AICTactics_SiegeScreen_Native: Kuşatma savunması araçtan araca birlikte hareket eder.
+AICTactics_SiegeScreen_EngineApproach: Gruplar ayrı kuşatma araçlarını korur; yakın dövüş önde, menzilli yanda durur.
+AICTactics_SiegeScreenForward: Yakın dövüş kuşatma savunmasının hedef iç kuleye doğru her kuşatma aracının kaç kare önünde duracağı. Menzilli gruplar araçta kalır.
+AICTactics_SiegeScreenExtraGroups: Araçlar çalışırken ayrı araçları korumak için kuşatma savunmasını bu kadar fazla gruba böler. Asker eklenmez; her grup en az Asgari grup boyutunu korur.
+AICTactics_SiegeTowerCrew: Kuşatma savunması askerlerinin sura giden kuşatma kulelerine binip binmeyeceği. Improved Siegeengines içinde tırmanılabilir kule gerekir.
+AICTactics_SiegeTowerCrew_true: Kuşatma savunması askerleri sura ilerleyen kuşatma kulelerine biner.
+AICTactics_SiegeTowerCrew_false: Standart kuleye binme.
+AICTactics_BuildingParts: Sur saldırısında her 6 + N hedefin 4’ü sur, 2’si kule veya sur kapısı, N’i binadır. Boş bırakılırsa UCP2-Legacy’nin "Daha etkin yapay zekâ saldırıları" kaydırıcısı kullanılır.
+AICTactics_LordHuntRetarget: İnsan oyuncuya karşı, lord ulaşılamayan bir müttefik kalesine saklanırsa kuşatmayı oraya taşır. Açıkken gedik yalnızca bir asker lorda ulaşabildiğinde sayılır; o zamana dek surlara saldırı sürer.
+AICTactics_LordHuntRetarget_true: Kuşatmayı lordun ulaşılamaz biçimde saklandığı müttefik kalesine taşır.
+AICTactics_LordHuntRetarget_false: Asla bir müttefik kalesine saldırmaz; lordun kendi kalesinde kalır.
+AICTactics_LordHuntSiege: Lord bir müttefikte saklanırken kendi kalesi hâlâ ayaktaysa, kuşatma araçlarını hangi kalenin alacağını seçer.
+AICTactics_LordHuntSiege_HidingCastle: Kuşatma araçları lordun saklandığı müttefik kalesine gider.
+AICTactics_LordHuntSiege_HomeCastle: Kuşatma araçları lordun kendi kalesinde kalır.
+AICTactics_LordHuntShare: İnsan lord iç kulesinden inip erişilebilir olduğunda, saldırı birliklerinin bu payı (mühendis, hendek kazıcı, merdivenci, lağımcı ve kuşatma ekibi hariç) gedikten önce de ve gedik sonrası hücuma ek olarak ona koşar; diğerleri saldırıyı sürdürür. 0’ın üstünde, bir asker ona ulaşana dek surlara saldırı sürer.
+AICTactics_LordHuntSplitShare: Saklanan lordun kendi kalesi ayaktayken ana ordunun bu payı diğer kaleye saldırmayı sürdürür. 0 bölünmüş birlik göndermez.
+AICTactics_LordHuntBreachBuildings: Lord avı açıkken ana ordu, kuşatma savunması, öncü ve suikastçılar için Bina payını gedikten sonra da sürdürür. UCP2-Legacy’nin "Daha etkin yapay zekâ saldırıları" ayarını gerektirir.
+AICTactics_LordHuntBreachBuildings_true: Ana ordu, kuşatma savunması, öncü ve suikastçılar gedikten sonra bina payını korur.
+AICTactics_LordHuntBreachBuildings_false: Gedik sonrası emirler değişmez.
+AICTactics_AllyRelief: Kalesi saldırı altındaki bir müttefike ve insan müttefik istediğinde boşta duran saldırı birlikleri gönderir.
+AICTactics_AllyRelief_true: Boştaki saldırı ordusunun bir kısmını tehdit altındaki müttefiklere ve insan isteğine gönderir.
+AICTactics_AllyRelief_false: İnsan isteğinde tüm saldırı birliklerini gönderir, yapay zekâ müttefiklere göndermez.
+AICTactics_AllyArmySharePercent: Destek olarak gönderilen boşta saldırı ordusu payı. 0 istendiğinde bile kimseyi göndermez.
+AICTactics_AllyReliefMinMonths: Sakinleşen müttefik geri göndermeden önce istenmemiş desteğin kalacağı ay sayısı. 0 bir sakin ay sonra döner.
+AICTactics_AllyReliefMaxMonths: Çatışma sürse bile desteğin her zaman eve döneceği ay sayısı.
+AICTactics_AllyReliefEnds: Desteği erken eve çağıran ek olaylar. Azami sürede, müttefik kaybedilince veya yol kalmayınca hep döner.
+AICTactics_AllyReliefEnds_Threatened: Düşman ordusu bu yapay zekânın kendi iç kulesini tehdit eder.
+AICTactics_AllyReliefEnds_WaveReady: Kendi saldırısı başlar veya sonraki dalgası hazır olur.
+AICTactics_AllyReliefEnds_AllyCalm: Asgari süre dolduktan sonra bir ay boyunca müttefikin iç kulesi yakınında düşman ordusu olmaz.
+AICTactics_AllyReliefTopUp: Yeni alınan askerlerin dışarıdaki desteğe katılıp katılmayacağı.
+AICTactics_AllyReliefTopUp_true: Yeni askerler desteği ordu payına kadar tamamlar.
+AICTactics_AllyReliefTopUp_false: Yalnızca başlangıç grubu gider; sonraki askerler evde kalır.
+AICTactics_AllyReliefPauseMonths: Bir destekten sonra istenmeden yeniden yardım etmeden önceki ay sayısı. İnsan istekleri bunu yok sayar.
+AICTactics_AllyReliefGates: Destek birliklerinin girip çıkması için müttefikin kapalı sur kapısının açılıp açılmayacağı.
+AICTactics_AllyReliefGates_true: Müttefikin kapalı sur kapısı giren ve çıkan destek için açılır.
+AICTactics_AllyReliefGates_false: Sur kapıları normal oyun denetiminde kalır.
+AICTactics_AllyReliefKeep: Destek birliklerinin müttefikin iç kulesi üstünde mi yoksa girişinde mi duracağı.
+AICTactics_AllyReliefKeep_true: Destek müttefikin iç kulesinin üstünde durur.
+AICTactics_AllyReliefKeep_false: Destek yerde, iç kule girişinde durur.
+AICTactics_AllyGoods: Daha yoksul yapay zekâlar güçlü müttefiklerden mal ve asker alma altını ister; insanlar yalnızca istediklerinde altın alır.
+AICTactics_AllyGoods_true: Yapay zekâlar müttefiklerle mal ve altın paylaşır, insan altın isteklerini yanıtlar.
+AICTactics_AllyGoods_false: 'Yalnızca oyun ticareti: insan müttefiklere mal, altın veya yapay zekâlar arası yardım yok.'
+AICTactics_AllyGoldKeep: İnsan isteği dâhil, bir müttefike vermeden önce bu yapay zekânın kendine sakladığı altın.
+AICTactics_AllyRecruitGoldBuffer: Zayıfken veya saldırı altındayken müttefiklerden Asker alma altın eşiği artı bu tutara kadar altın ister.
+AICTactics_AllyGoldSharePercent: 'Yalnızca yapay zekâlar arası: istenen bir mal yardımına Altın rezervi üstündeki altının bu payını ekler (örn. 2000 fazlanın %25’i = 500). İnsanlar yalnızca istediklerinde altın alır.'
+AICTactics_AllyMonthlyGivePercent: Bu yapay zekânın tüm müttefiklere toplamda ayda vereceği en fazla stok payı, her mal ve altın için ayrı. Her ay sıfırlanır; 100 sınırı kaldırır.

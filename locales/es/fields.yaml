@@ -230,9 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: 'Espadachín árabe: función inicial'
 AIVTroops_Movement_ArabianSwordsman: 'Espadachín árabe: movimiento'
 AIVTroops_InitialRole_FireThrower: 'Lanzafuego: función inicial'
 AIVTroops_Movement_FireThrower: 'Lanzafuego: movimiento'
-AICTactics_PatrolOrders: Órdenes de grupos de patrulla
-AICTactics_PatrolFormation: Formación de patrulla
-AICTactics_PatrolSpacing: Separación de patrullas
+AICTactics_PatrolMode: Modo de patrulla
 BuildingRepairInterval: Intervalo de reparación de edificios (s)
 BuildingRepairMinimumGold: Oro mínimo para reparar edificios
 RecruitPolicy: Regla de reclutamiento
@@ -253,41 +251,41 @@ ActualSiegeResourcePayment: Pagar el coste de asedio en recursos
 CoordinatedSiegeHarassment: Hostigamiento de asedio coordinado
 SiegeHarassMinEngines: Mínimo de máquinas para hostigar
 LargerSiegeForces: Fuerzas de asedio ampliadas
-SiegeForceMax: Máximo de máquinas de asedio en el asalto
-AICTactics_SiegeTowerCrew: Dotación de la torre de asedio
-AICTactics_PatrolExtraGroups: Patrullas de ataque adicionales
-AICTactics_PatrolMinSize: Tamaño mínimo de patrulla
-AICTactics_PatrolRadius: Radio de patrulla (casillas)
-AICTactics_SiegeScreen: Órdenes de escolta de asedio
-AICTactics_SiegeScreenForward: Adelanto de la escolta de asedio (casillas)
-AICTactics_SiegeScreenExtraGroups: Grupos adicionales de escolta de asedio
+AICTactics_SiegeTowerCrew: Dotación de torre de asedio
+AICTactics_BuildingParts: Cuota de edificios
+AICTactics_PatrolExtraGroups: Grupos de patrulla extra
+AICTactics_PatrolMinSize: Tamaño mínimo de grupo
+AICTactics_PatrolRadius: Distancia del anillo (casillas)
+AICTactics_SiegeScreen: Escolta de defensa del asedio
+AICTactics_SiegeScreenForward: Avance de defensa del asedio
+AICTactics_SiegeScreenExtraGroups: Grupos extra de defensa
 AttackPreparation: Preparación del ataque
 AttackTargetPolicy: Regla de objetivos de ataque
 AttackTargetCommitment: Retención del objetivo de ataque
 AttackActivation: Momento de iniciar el ataque
 ProvocationRules: Umbrales de provocación
-AICTactics_LordHuntRetarget: Perseguir al señor que huye
-AICTactics_LordHuntSiege: Objetivo de asedio durante la persecución
-AICTactics_LordHuntSwitchPercent: Umbral de cambio de objetivo en persecución (%)
-AICTactics_LordHuntShare: Tropas enviadas tras el señor fugitivo (%)
-AICTactics_LordHuntSplitShare: Cuota del destacamento de persecución (%)
-AICTactics_AllyRelief: Enviar tropas para ayudar a aliados
-AICTactics_AllyGoods: Suministrar bienes a los aliados
-AICTactics_AllyGoldKeep: Reserva de oro al ayudar a aliados
-AICTactics_AllyRecruitGoldBuffer: Oro adicional que pedir para reclutar
-AICTactics_AllyGoldSharePercent: Parte del oro sobrante para aliados (%)
-AICTactics_AllyMonthlyGivePercent: Presupuesto mensual de ayuda (%)
-AICTactics_AllyArmySharePercent: Parte del ejército para socorrer a aliados (%)
-AICTactics_AllyReliefGates: Abrir puertas aliadas a los refuerzos
-AICTactics_AllyReliefKeep: Apostar refuerzos en las torres del homenaje aliadas
-AICTactics_AllyReliefMinMonths: Estancia mínima de los refuerzos (meses)
-AICTactics_AllyReliefMaxMonths: 'Estancia máxima de los refuerzos (meses)'
-AICTactics_AllyReliefEnds: 'Los refuerzos vuelven cuando'
-AICTactics_AllyReliefEnds_Threatened: 'Hogar propio amenazado'
-AICTactics_AllyReliefEnds_WaveReady: 'Ataque propio u oleada siguiente lista'
-AICTactics_AllyReliefEnds_AllyCalm: 'Aliado tranquilo'
-AICTactics_AllyReliefTopUp: 'Completar los refuerzos con nuevos reclutas'
-AICTactics_AllyReliefPauseMonths: 'Pausa tras los refuerzos (meses)'
+AICTactics_LordHuntRetarget: Seguir al señor oculto
+AICTactics_LordHuntSiege: Objetivo del asedio dividido
+AICTactics_LordHuntShare: Cuota de caza al señor (%)
+AICTactics_LordHuntSplitShare: Cuota de división (%)
+AICTactics_LordHuntBreachBuildings: Cuota de edificios tras brecha
+AICTactics_AllyRelief: Socorro de tropas aliadas
+AICTactics_AllyGoods: Bienes y oro para aliados
+AICTactics_AllyGoldKeep: Reserva de oro
+AICTactics_AllyRecruitGoldBuffer: Margen de oro para reclutar
+AICTactics_AllyGoldSharePercent: Oro sobrante (%)
+AICTactics_AllyMonthlyGivePercent: Límite mensual de envíos (%)
+AICTactics_AllyArmySharePercent: Cuota del ejército de socorro (%)
+AICTactics_AllyReliefGates: Abrir cuerpos de guardia aliados
+AICTactics_AllyReliefKeep: Apostar en torre del homenaje
+AICTactics_AllyReliefMinMonths: Estancia mínima de socorro (meses)
+AICTactics_AllyReliefMaxMonths: Estancia máxima de socorro (meses)
+AICTactics_AllyReliefEnds: El socorro regresa cuando
+AICTactics_AllyReliefEnds_Threatened: Castillo propio amenazado
+AICTactics_AllyReliefEnds_WaveReady: Ataque propio listo
+AICTactics_AllyReliefEnds_AllyCalm: Aliado en calma
+AICTactics_AllyReliefTopUp: Reponer tropas de socorro
+AICTactics_AllyReliefPauseMonths: Espera tras socorro (meses)
 Tunneler: Zapador
 ProvocationRules_ThreatPower: Poder de amenaza
 ProvocationRules_CombatTicks: Duración del combate (ticks)
@@ -296,6 +294,8 @@ ProvocationRules_WindowTicks: Ventana de tiempo (ticks)
 AttackTargetPolicy_Choice: Oponente
 AttackTargetPolicy_UntilDefeated: Hasta derrotarlo
 AttackTargetPolicy_Provocation: Umbrales de provocación
+KeepTarget: Mantener objetivo
+TargetChoice_Fallback: Si nadie atacó
 RaidFocus_Food: Comida (%)
 RaidFocus_Industry: Industria (%)
 RaidFocus_HighValue: Edificios valiosos (%)

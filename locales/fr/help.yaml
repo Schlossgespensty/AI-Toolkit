@@ -838,6 +838,11 @@ AttackTargetCommitment: Combien de temps ce seigneur reste sur l’adversaire ch
 AttackTargetCommitment_Default: Comme le jeu, ou comme le dit la règle de ciblage.
 AttackTargetCommitment_PerAttack: Garde un adversaire pour toute l’attaque.
 AttackTargetCommitment_UntilDefeated: Garde un adversaire jusqu’à la défaite de ce joueur.
+KeepTarget: Combien de temps ce seigneur reste sur l’adversaire choisi.
+KeepTarget_SwitchDuringAttack: Le jeu peut choisir un autre adversaire pendant l’attaque.
+KeepTarget_PerAttack: Garde un adversaire pour toute l’attaque.
+KeepTarget_UntilDefeated: Garde un adversaire jusqu’à la défaite de ce joueur.
+TargetChoice_Fallback: La cible tant que personne n’a attaqué ce seigneur.
 AttackActivation: Quand ce seigneur commence à attaquer.
 AttackActivation_Immediate: Attaque et pille comme le jeu.
 AttackActivation_AfterProvocation: Ni attaque ni raid tant qu’aucun joueur ne blesse ses troupes ; ensuite pour le reste de la partie.
@@ -873,60 +878,57 @@ ActualSiegeResourcePayment: Les engins de siège coûtent leurs matériaux et le
 CoordinatedSiegeHarassment: Rassemble les engins de siège et les envoie ensemble contre des cibles accessibles.
 SiegeHarassMinEngines: Engins de siège prêts avant le départ d’un groupe de harcèlement. Nécessite Tirs de harcèlement coordonnés.
 LargerSiegeForces: Construit plus d’engins de siège tant qu’il reste des ingénieurs libres.
-SiegeForceMax: 'Nombre maximal d’engins de siège à la fois. 0 : autant que les ingénieurs libres le permettent. Nécessite Forces de siège renforcées.'
-AICTactics_PatrolOrders: Quels groupes de patrouille rejoignent une attaque.
-AICTactics_PatrolOrders_Native: 'Comme le jeu : seul le premier groupe de patrouille rejoint l’attaque.'
-AICTactics_PatrolOrders_AllGroups: Chaque groupe de patrouille rejoint l’attaque.
-AICTactics_PatrolFormation: Où vont les groupes de patrouille après le premier. Nécessite Tous les groupes.
-AICTactics_PatrolFormation_Native: Chaque groupe trouve son chemin, comme dans le jeu.
-AICTactics_PatrolFormation_Wing: En ligne à côté du premier groupe.
-AICTactics_PatrolFormation_Mirror: De l’autre côté du donjon visé.
-AICTactics_PatrolFormation_Routes: Autour et devant le château visé.
-AICTactics_PatrolSpacing: Cases entre les groupes de patrouille en Aile et Miroir.
-AICTactics_PatrolExtraGroups: Groupes de patrouille supplémentaires détachés pendant une attaque. 0 garde les groupes du seigneur.
-AICTactics_PatrolMinSize: Plus petit groupe qu’une division peut laisser. S’applique aux groupes supplémentaires de patrouille et d’escorte.
-AICTactics_PatrolRadius: Distance au château visé de l’anneau Itinéraires distincts. 12 est l’anneau de patrouille du jeu.
-AICTactics_SiegeScreen: Où se tient l’escorte de siège pendant un siège.
-AICTactics_SiegeScreen_Native: L’escorte de siège se rassemble comme dans le jeu.
-AICTactics_SiegeScreen_EngineApproach: L’escorte de siège se tient devant les engins pendant qu’ils travaillent.
-AICTactics_SiegeScreenForward: Cases devant les engins où se tient l’escorte de mêlée. Nécessite Devant les engins de siège.
-AICTactics_SiegeScreenExtraGroups: Groupes d’escorte supplémentaires, chacun à son engin. 0 garde les groupes du seigneur. Nécessite Devant les engins de siège.
-AICTactics_SiegeTowerCrew: Si les troupes d’escorte montent dans les tours de siège.
-AICTactics_SiegeTowerCrew_true: Les troupes d’escorte montent dans les tours de siège de ce seigneur.
-AICTactics_SiegeTowerCrew_false: Comme le jeu.
-AICTactics_LordHuntRetarget: Si ce seigneur suit un seigneur humain caché dans le château d’un allié.
-AICTactics_LordHuntRetarget_true: Assiège le château où le seigneur se cache.
-AICTactics_LordHuntRetarget_false: 'Comme le jeu : attaque le château du seigneur.'
-AICTactics_LordHuntSiege: Quel château reçoit le siège complet quand l’armée se divise. Nécessite Poursuivre le seigneur en fuite.
-AICTactics_LordHuntSiege_HidingCastle: Le siège complet va au château où le seigneur se cache.
-AICTactics_LordHuntSiege_HomeCastle: Le siège complet va au château du seigneur.
-AICTactics_LordHuntSwitchPercent: Change de château pendant une attaque seulement s’il reste ce pourcentage de l’armée. Nécessite Poursuivre le seigneur en fuite.
-AICTactics_LordHuntShare: 'Pourcentage de l’armée qui part vers le seigneur humain dès que le chemin est ouvert. 0 : pas de traque, comme le jeu.'
-AICTactics_LordHuntSplitShare: Pourcentage de l’armée envoyé au château sans le siège complet. Nécessite Poursuivre le seigneur en fuite.
-AICTactics_AllyRelief: Si ce seigneur aide ses alliés avec des troupes.
-AICTactics_AllyRelief_true: Envoie une partie de l’armée d’attaque au repos à un allié attaqué, et quand un allié humain le demande.
-AICTactics_AllyRelief_false: 'Comme le jeu : toutes les troupes d’attaque quand vous demandez, rien pour les alliés IA.'
-AICTactics_AllyArmySharePercent: Pourcentage de l’armée d’attaque au repos envoyé en aide. 0 n’envoie rien, même sur demande. Nécessite Envoyer des troupes aider les alliés.
-AICTactics_AllyReliefMinMonths: 'Mois minimum de présence de l’aide une fois l’allié tranquille. 0 : retour après un mois calme. Nécessite Envoyer des troupes aider les alliés.'
-AICTactics_AllyReliefMaxMonths: 'Mois après lesquels l’aide rentre au plus tard. Nécessite Envoyer des troupes aider les alliés.'
-AICTactics_AllyReliefEnds: 'Événements qui font rentrer l’aide. Elle rentre aussi si l’allié est perdu ou son seigneur mort, s’il ne reste aucun chemin et après la durée maximale ; sans case cochée, seulement alors. Nécessite Envoyer des troupes aider les alliés.'
-AICTactics_AllyReliefEnds_Threatened: 'Son propre domaine est menacé.'
-AICTactics_AllyReliefEnds_WaveReady: 'Sa propre attaque commence ou sa vague suivante est prête.'
-AICTactics_AllyReliefEnds_AllyCalm: 'L’allié est calme depuis un mois et la durée minimale est atteinte.'
-AICTactics_AllyReliefTopUp: 'Si les nouvelles recrues rejoignent l’aide. Nécessite Envoyer des troupes aider les alliés.'
-AICTactics_AllyReliefTopUp_true: 'Les recrues complètent l’aide jusqu’à la part de l’armée à leur arrivée.'
-AICTactics_AllyReliefTopUp_false: 'Un seul groupe, la part au départ ; les recrues suivantes restent au domaine.'
-AICTactics_AllyReliefPauseMonths: 'Mois après un renfort avant que ce seigneur aide de nouveau sans qu’on le lui demande. Nécessite Envoyer des troupes aider les alliés.'
-AICTactics_AllyReliefGates: Si les portes de l’allié s’ouvrent pour l’aide de ce seigneur. Nécessite Envoyer des troupes aider les alliés.
-AICTactics_AllyReliefGates_true: La porte fermée de l’allié s’ouvre pour l’aide.
-AICTactics_AllyReliefGates_false: Les portes restent telles quelles.
-AICTactics_AllyReliefKeep: Où se tient l’aide de ce seigneur. Nécessite Envoyer des troupes aider les alliés.
-AICTactics_AllyReliefKeep_true: Sur le donjon de l’allié, comme l’aide du jeu.
-AICTactics_AllyReliefKeep_false: À l’entrée du donjon.
-AICTactics_AllyGoods: Si ce seigneur partage marchandises et or avec ses alliés.
-AICTactics_AllyGoods_true: Échange marchandises et or avec les alliés IA et envoie de l’or à un allié humain qui le demande.
-AICTactics_AllyGoods_false: Comme le jeu.
-AICTactics_AllyGoldKeep: Or que ce seigneur garde avant d’en donner, même sur demande. Nécessite Fournir des marchandises aux alliés.
-AICTactics_AllyRecruitGoldBuffer: Quand il est faible ou menacé, les alliés lui donnent de l’or jusqu’à son seuil d’or du recrutement plus cette valeur. Nécessite Fournir des marchandises aux alliés.
-AICTactics_AllyGoldSharePercent: Pourcentage de son or disponible ajouté sans demande à un don. 0 n’ajoute rien. Nécessite Fournir des marchandises aux alliés.
-AICTactics_AllyMonthlyGivePercent: 'Pourcentage de chaque marchandise, or compris, qu’il donne par mois. 100 : pas de limite mensuelle. Nécessite Fournir des marchandises aux alliés.'
+AICTactics_PatrolMode: Comment les groupes de patrouille se déplacent autour du château ciblé avant la brèche.
+AICTactics_PatrolMode_Vanilla: 'Comportement du jeu : seul le premier groupe patrouille et les autres réglages de patrouille ne s’appliquent pas.'
+AICTactics_PatrolMode_Spread: Tous les groupes de patrouille se répartissent autour du château et tournent dans le même sens.
+AICTactics_PatrolMode_Routes: Les groupes tournent dans les deux sens, balaient le front et contournent les blocages.
+AICTactics_PatrolExtraGroups: Divise les patrouilleurs en autant de groupes en plus sans ajouter de troupes. Un groupe se sépare tant que chacun garde au moins la Taille minimale de groupe ; le premier patrouille toujours.
+AICTactics_PatrolMinSize: Nombre minimal de troupes par groupe lors de la division de patrouilles ou de défense de siège.
+AICTactics_PatrolRadius: Distance à l’extérieur des murs, tours et corps de garde ennemis à laquelle tournent les patrouilles.
+AICTactics_SiegeScreen: Où se place la défense de siège pendant le travail des engins, avant l’assaut des murs.
+AICTactics_SiegeScreen_Native: La défense de siège se déplace groupée d’un engin à l’autre.
+AICTactics_SiegeScreen_EngineApproach: Les groupes gardent des engins distincts, la mêlée devant et les tireurs à côté.
+AICTactics_SiegeScreenForward: Cases devant chaque engin de siège, vers le donjon cible, où se place la défense de siège de mêlée. Les tireurs restent près de l’engin.
+AICTactics_SiegeScreenExtraGroups: Divise la défense de siège en autant de groupes en plus pour garder des engins distincts. Aucune troupe n’est ajoutée ; chaque groupe garde au moins la Taille minimale de groupe.
+AICTactics_SiegeTowerCrew: Si la défense de siège monte dans les tours de siège de cette IA vers les murs. Nécessite des tours escaladables dans Improved Siegeengines.
+AICTactics_SiegeTowerCrew_true: La défense de siège embarque dans les tours de siège en route vers les murs.
+AICTactics_SiegeTowerCrew_false: Embarquement standard du jeu.
+AICTactics_BuildingParts: Pendant l’assaut des murs, sur 6 + N cibles, 4 sont des murs, 2 des tours ou corps de garde et N des bâtiments. Vide suit le curseur « Attaques de l’IA plus actives » d’UCP2-Legacy.
+AICTactics_LordHuntRetarget: Contre un joueur humain, déplace le siège vers le château d’un allié si le seigneur s’y cache hors d’atteinte. Activé, la brèche ne compte qu’une fois le seigneur atteignable ; avant cela, les murs restent assaillis.
+AICTactics_LordHuntRetarget_true: Déplace le siège vers le château allié où le seigneur se cache hors d’atteinte.
+AICTactics_LordHuntRetarget_false: N’attaque jamais un château allié ; reste sur le château du seigneur.
+AICTactics_LordHuntSiege: Quand le seigneur se cache chez un allié alors que son propre château tient encore, choisit quel château reçoit les engins de siège.
+AICTactics_LordHuntSiege_HidingCastle: Les engins de siège vont au château allié où le seigneur se cache.
+AICTactics_LordHuntSiege_HomeCastle: Les engins de siège restent sur le château du seigneur.
+AICTactics_LordHuntShare: Quand un seigneur humain est hors de son donjon et atteignable, cette part des troupes d’attaque (hors ingénieurs, terrassiers, porte-échelles, sapeurs et équipages de siège) fonce sur lui pendant que le reste poursuit l’assaut, même avant la brèche et en plus de la ruée après brèche. Au-dessus de 0, les murs restent assaillis jusqu’à pouvoir l’atteindre.
+AICTactics_LordHuntSplitShare: Tant que le propre château du seigneur caché tient encore, cette part de l’armée principale continue d’attaquer l’autre château. 0 n’envoie aucun détachement.
+AICTactics_LordHuntBreachBuildings: Lorsque la chasse au seigneur est active, maintient la Part des bâtiments après la brèche pour l’armée principale, la défense de siège, l’avant-garde et les assassins. Nécessite « Attaques de l’IA plus actives » d’UCP2-Legacy.
+AICTactics_LordHuntBreachBuildings_true: Armée principale, défense de siège, avant-garde et assassins gardent la part des bâtiments après la brèche.
+AICTactics_LordHuntBreachBuildings_false: Les ordres après la brèche ne changent pas.
+AICTactics_AllyRelief: Envoie des troupes d’attaque inactives à un allié dont le château est attaqué, et sur demande d’un allié humain.
+AICTactics_AllyRelief_true: Envoie une part de l’armée d’attaque inactive aux alliés menacés et sur demande humaine.
+AICTactics_AllyRelief_false: Envoie toute l’armée d’attaque sur demande humaine, rien aux alliés IA.
+AICTactics_AllyArmySharePercent: Part de l’armée d’attaque inactive envoyée en renfort. 0 n’envoie personne, même sur demande.
+AICTactics_AllyReliefMinMonths: Mois pendant lesquels des renforts spontanés restent avant qu’un allié au calme ne les renvoie. 0 rentre après un mois calme.
+AICTactics_AllyReliefMaxMonths: Mois au bout desquels les renforts rentrent toujours, même en plein combat.
+AICTactics_AllyReliefEnds: Événements supplémentaires qui rappellent les renforts plus tôt. Ils rentrent toujours à la durée maximale, si l’allié est perdu ou sans accès.
+AICTactics_AllyReliefEnds_Threatened: Une armée ennemie menace le donjon de cette IA.
+AICTactics_AllyReliefEnds_WaveReady: Sa propre attaque démarre ou la vague suivante est prête.
+AICTactics_AllyReliefEnds_AllyCalm: Aucune armée ennemie près du donjon allié pendant un mois, une fois la durée minimale atteinte.
+AICTactics_AllyReliefTopUp: Si les nouvelles recrues rejoignent les renforts en cours.
+AICTactics_AllyReliefTopUp_true: Les nouvelles recrues complètent les renforts jusqu’à leur part d’armée.
+AICTactics_AllyReliefTopUp_false: Seul le groupe de départ part ; les recrues suivantes restent à la maison.
+AICTactics_AllyReliefPauseMonths: Mois après un renfort avant d’aider de nouveau sans demande. Les demandes humaines l’ignorent.
+AICTactics_AllyReliefGates: Si un corps de garde fermé de l’allié s’ouvre pour laisser entrer et sortir les renforts.
+AICTactics_AllyReliefGates_true: Le corps de garde fermé de l’allié s’ouvre à l’entrée et à la sortie des renforts.
+AICTactics_AllyReliefGates_false: Les corps de garde restent sous le contrôle normal du jeu.
+AICTactics_AllyReliefKeep: Si les renforts se tiennent sur le donjon de l’allié ou à son entrée.
+AICTactics_AllyReliefKeep_true: Les renforts se tiennent sur le donjon de l’allié.
+AICTactics_AllyReliefKeep_false: Les renforts se tiennent au sol, devant l’entrée du donjon.
+AICTactics_AllyGoods: Les IA plus pauvres demandent des biens et de l’or de recrutement aux alliés plus forts ; les humains reçoivent de l’or sur demande.
+AICTactics_AllyGoods_true: Les IA échangent biens et or avec leurs alliés et répondent aux demandes d’or humaines.
+AICTactics_AllyGoods_false: 'Commerce du jeu uniquement : biens pour les alliés humains, ni or ni dons entre IA.'
+AICTactics_AllyGoldKeep: Or que cette IA garde pour elle avant d’en donner à un allié, y compris sur demande humaine.
+AICTactics_AllyRecruitGoldBuffer: Faible ou attaquée, elle demande de l’or à ses alliés jusqu’au Seuil d’or du recrutement plus ce montant.
+AICTactics_AllyGoldSharePercent: 'Entre IA uniquement : ajoute cette part de l’or au-dessus de la Réserve d’or à un don de biens demandé (ex. 25 % de 2000 en surplus = 500). Les humains ne reçoivent de l’or que sur demande.'
+AICTactics_AllyMonthlyGivePercent: Part maximale du stock donnée par mois par cette IA à tous ses alliés réunis, par bien et pour l’or. Remise à zéro chaque mois ; 100 supprime la limite.

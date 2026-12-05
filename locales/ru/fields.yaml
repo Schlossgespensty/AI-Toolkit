@@ -230,9 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: "Арабский мечник: нача
 AIVTroops_Movement_ArabianSwordsman: "Арабский мечник: передвижение"
 AIVTroops_InitialRole_FireThrower: "Огнеметатель: начальная роль"
 AIVTroops_Movement_FireThrower: "Огнеметатель: передвижение"
-AICTactics_PatrolOrders: Приказы группам патруля
-AICTactics_PatrolFormation: Построение патруля
-AICTactics_PatrolSpacing: Интервал патрулей
+AICTactics_PatrolMode: Режим патруля
 BuildingRepairInterval: Интервал ремонта зданий (с)
 BuildingRepairMinimumGold: Минимум золота для ремонта зданий
 RecruitPolicy: Правило набора войск
@@ -253,41 +251,41 @@ ActualSiegeResourcePayment: Расходовать ресурсы на осад�
 CoordinatedSiegeHarassment: Согласованный осадный обстрел
 SiegeHarassMinEngines: Минимум орудий для обстрела
 LargerSiegeForces: Увеличенные осадные силы
-SiegeForceMax: Максимум осадных орудий в штурме
-AICTactics_SiegeTowerCrew: Расчёт осадной башни
-AICTactics_PatrolExtraGroups: Дополнительные ударные патрули
-AICTactics_PatrolMinSize: Минимальный размер патруля
-AICTactics_PatrolRadius: Радиус патруля (клетки)
-AICTactics_SiegeScreen: Приказы осадному прикрытию
-AICTactics_SiegeScreenForward: Отрыв осадного прикрытия (клетки)
-AICTactics_SiegeScreenExtraGroups: Дополнительные группы осадного прикрытия
+AICTactics_SiegeTowerCrew: Десант осадных башен
+AICTactics_BuildingParts: Доля зданий
+AICTactics_PatrolExtraGroups: Доп. группы патруля
+AICTactics_PatrolMinSize: Мин. размер группы
+AICTactics_PatrolRadius: Дистанция кольца (клетки)
+AICTactics_SiegeScreen: Прикрытие осадных орудий
+AICTactics_SiegeScreenForward: Выдвижение прикрытия (клетки)
+AICTactics_SiegeScreenExtraGroups: Доп. группы прикрытия
 AttackPreparation: Подготовка атаки
 AttackTargetPolicy: Выбор целей для атаки
 AttackTargetCommitment: Удержание цели атаки
 AttackActivation: Момент начала атаки
 ProvocationRules: Пороги провокации
-AICTactics_LordHuntRetarget: Преследовать бегущего лорда
-AICTactics_LordHuntSiege: Цель осады при преследовании
-AICTactics_LordHuntSwitchPercent: Порог смены цели преследования (%)
-AICTactics_LordHuntShare: Доля войск для погони за лордом (%)
-AICTactics_LordHuntSplitShare: Доля отряда преследования (%)
-AICTactics_AllyRelief: Посылать войска на помощь союзникам
-AICTactics_AllyGoods: Снабжать союзников товарами
-AICTactics_AllyGoldKeep: Запас золота при помощи союзникам
-AICTactics_AllyRecruitGoldBuffer: Дополнительное золото для набора
-AICTactics_AllyGoldSharePercent: Доля свободного золота для союзников (%)
-AICTactics_AllyMonthlyGivePercent: Месячный бюджет помощи (%)
-AICTactics_AllyArmySharePercent: Доля армии для помощи союзникам (%)
-AICTactics_AllyReliefGates: Открывать союзные ворота для подкреплений
-AICTactics_AllyReliefKeep: Размещать подкрепления на цитаделях союзников
-AICTactics_AllyReliefMinMonths: Минимальный срок пребывания подкреплений (месяцы)
-AICTactics_AllyReliefMaxMonths: 'Максимальный срок пребывания подкреплений (месяцы)'
-AICTactics_AllyReliefEnds: 'Подкрепления возвращаются, когда'
-AICTactics_AllyReliefEnds_Threatened: 'Своему дому угрожают'
-AICTactics_AllyReliefEnds_WaveReady: 'Своя атака или следующая волна готова'
-AICTactics_AllyReliefEnds_AllyCalm: 'У союзника спокойно'
-AICTactics_AllyReliefTopUp: 'Пополнять подкрепления новыми рекрутами'
-AICTactics_AllyReliefPauseMonths: 'Пауза после помощи (месяцы)'
+AICTactics_LordHuntRetarget: Преследовать скрывшегося лорда
+AICTactics_LordHuntSiege: Цель осады при разделе
+AICTactics_LordHuntShare: Доля охоты на лорда (%)
+AICTactics_LordHuntSplitShare: Доля разделения (%)
+AICTactics_LordHuntBreachBuildings: Доля зданий после прорыва
+AICTactics_AllyRelief: Помощь войсками союзникам
+AICTactics_AllyGoods: Ресурсы и золото союзникам
+AICTactics_AllyGoldKeep: Запас золота
+AICTactics_AllyRecruitGoldBuffer: Надбавка золота на найм
+AICTactics_AllyGoldSharePercent: Доля лишнего золота (%)
+AICTactics_AllyMonthlyGivePercent: Месячный лимит даров (%)
+AICTactics_AllyArmySharePercent: Доля армии помощи (%)
+AICTactics_AllyReliefGates: Открывать барбаканы союзника
+AICTactics_AllyReliefKeep: Стоять на донжоне союзника
+AICTactics_AllyReliefMinMonths: Мин. срок помощи (мес.)
+AICTactics_AllyReliefMaxMonths: Макс. срок помощи (мес.)
+AICTactics_AllyReliefEnds: Помощь уходит, когда
+AICTactics_AllyReliefEnds_Threatened: Свой замок под угрозой
+AICTactics_AllyReliefEnds_WaveReady: Своя атака готова
+AICTactics_AllyReliefEnds_AllyCalm: У союзника спокойно
+AICTactics_AllyReliefTopUp: Пополнять помощь новобранцами
+AICTactics_AllyReliefPauseMonths: Пауза после помощи (мес.)
 Tunneler: Туннелепроходчик
 ProvocationRules_ThreatPower: Сила угрозы
 ProvocationRules_CombatTicks: Длительность боя (тики)
@@ -296,6 +294,8 @@ ProvocationRules_WindowTicks: Окно времени (тики)
 AttackTargetPolicy_Choice: Противник
 AttackTargetPolicy_UntilDefeated: До поражения цели
 AttackTargetPolicy_Provocation: Пороги провокации
+KeepTarget: Удержание цели
+TargetChoice_Fallback: Если никто не нападал
 RaidFocus_Food: Еда (%)
 RaidFocus_Industry: Производство (%)
 RaidFocus_HighValue: Ценные здания (%)

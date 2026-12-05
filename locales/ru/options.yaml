@@ -63,10 +63,9 @@ dig: копать
 hold: держать позицию
 patrol: патрулировать
 Native: Как в игре
-AllGroups: Все группы
-Wing: Фланг
-Mirror: Зеркально
-Routes: Разные маршруты
+PatrolVanilla: Одна группа
+PatrolSpread: По кругу вокруг замка
+PatrolRoutes: Умные маршруты
 EngineApproach: Впереди осадных орудий
 HidingCastle: Замок-убежище
 HomeCastle: Родной замок
@@ -84,6 +83,7 @@ DuringAttack: Во время атаки
 Default: По умолчанию
 PerAttack: На одну атаку
 UntilDefeated: До поражения цели
+SwitchDuringAttack: Может смениться во время атаки
 Immediate: Сразу
 AfterProvocation: После провокации
 Dynamic: Динамический

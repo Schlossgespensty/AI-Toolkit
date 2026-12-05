@@ -63,10 +63,9 @@ dig: Graben
 hold: Stellung halten
 patrol: Patrouillieren
 Native: Original
-AllGroups: Alle Gruppen
-Wing: Flügel
-Mirror: Gespiegelt
-Routes: Getrennte Wege
+PatrolVanilla: Eine Gruppe
+PatrolSpread: Um die Burg verteilt
+PatrolRoutes: Schlaue Routen
 EngineApproach: Vor den Belagerungsgeräten
 HidingCastle: Zufluchtsburg
 HomeCastle: Heimatburg
@@ -84,6 +83,7 @@ DuringAttack: Während des Angriffs
 Default: Standard
 PerAttack: Für einen Angriff
 UntilDefeated: Bis zur Niederlage
+SwitchDuringAttack: Darf im Angriff wechseln
 Immediate: Sofort
 AfterProvocation: Nach Provokation
 Dynamic: Dynamisch

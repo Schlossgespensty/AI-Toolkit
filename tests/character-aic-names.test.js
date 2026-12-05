@@ -48,10 +48,12 @@ test('holiday overrides appear in both layouts and retain their JSON types on ex
     context.data = {
       startTroops: {crusader: {Tunneler: 0}},
       aic: {
-        AICTactics_PatrolOrders: 'Native', AICTactics_PatrolFormation: 'Routes',
+        AICTactics_PatrolMode: 'Routes',
         AICTactics_AllyGoods: false, BuildingRepairMinimumGold: 0,
         AIOxTethers_DynamicMaxOxTethers: 2.5, RunningUnits_Spearmen: 2,
-        RecruitConditions: [{When: {HomeUnderThreat: true}, Defense: 70, Raid: 0, Attack: 20, Sortie: 10}]
+        RecruitConditions: [{When: {HomeUnderThreat: true}, Defense: 70, Raid: 0, Attack: 20, Sortie: 10}],
+        AttackTargetPolicy: {Choice: 'LastAggressor', UntilDefeated: true, Provocation: {ThreatPower: 50}},
+        AttackTargetCommitment: 'Default'
       }
     };
     const original = context.data;
@@ -62,12 +64,14 @@ test('holiday overrides appear in both layouts and retain their JSON types on ex
       ({ rows: rows.map(row => row.path), output: prepareOutputData() })
     `, context);
     for (const key of Object.keys(original.aic)) {
-      assert.equal(result.rows.filter(row => row === 'aic.' + key).length, 1, key);
+      // The target fields are shown in the Target row.
+      const rows = ['AttackTargetPolicy', 'AttackTargetCommitment'].includes(key) ? 0 : 1;
+      assert.equal(result.rows.filter(row => row === 'aic.' + key).length, rows, key);
       assert.deepEqual(JSON.parse(JSON.stringify(result.output.aic[key])), original.aic[key], key);
     }
     assert.equal(result.output.startTroops.crusader.Tunneler, 0);
     assert.equal('Tunneler' in result.output.startTroops.normal, false);
-    assert.equal('AICTactics_PatrolSpacing' in result.output.aic, false);
+    assert.equal('AICTactics_PatrolRadius' in result.output.aic, false);
     assert.equal('AIOxTethers_MaxOxTethers' in result.output.aic, false);
   }
 });

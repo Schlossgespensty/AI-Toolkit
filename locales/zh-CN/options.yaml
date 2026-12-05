@@ -63,10 +63,9 @@ dig: 挖掘
 hold: 坚守
 patrol: 巡逻
 Native: 原版
-AllGroups: 所有组
-Wing: 侧翼
-Mirror: 镜像
-Routes: 独立路线
+PatrolVanilla: 仅一组
+PatrolSpread: 绕城均匀分布
+PatrolRoutes: 智能路线
 EngineApproach: 攻城器械前方
 HidingCastle: 藏身城堡
 HomeCastle: 领主自己的城堡
@@ -84,6 +83,7 @@ DuringAttack: 进攻期间
 Default: 默认
 PerAttack: 仅本次进攻
 UntilDefeated: 直至击败
+SwitchDuringAttack: 进攻中可更换
 Immediate: 立即
 AfterProvocation: 受到挑衅后
 Dynamic: 动态

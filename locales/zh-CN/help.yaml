@@ -699,6 +699,11 @@ AttackTargetCommitment: 此领主在选定对手上停留多久。旧字段；�
 AttackTargetCommitment_Default: 与游戏相同，或按目标规则。
 AttackTargetCommitment_PerAttack: 整次进攻中保持同一对手。
 AttackTargetCommitment_UntilDefeated: 保持同一对手直到该玩家被击败。
+KeepTarget: 此领主在选定对手上停留多久。
+KeepTarget_SwitchDuringAttack: 进攻期间游戏可以选择其他对手。
+KeepTarget_PerAttack: 整次进攻中保持同一对手。
+KeepTarget_UntilDefeated: 保持同一对手直到该玩家被击败。
+TargetChoice_Fallback: 无人进攻此领主时的目标。
 AttackActivation: 此领主何时开始进攻。
 AttackActivation_Immediate: 与游戏一样进攻和袭扰。
 AttackActivation_AfterProvocation: 在玩家伤到其部队前不进攻、不袭扰；之后直到本局结束。
@@ -734,60 +739,57 @@ ActualSiegeResourcePayment: 攻城器械在建造前消耗其材料和黄金。
 CoordinatedSiegeHarassment: 集结攻城器械，一起派往可到达的目标。
 SiegeHarassMinEngines: 骚扰组出发前须就绪的攻城器械数。需要协同攻城骚扰。
 LargerSiegeForces: 只要还有空闲工程师就建造更多攻城器械。
-SiegeForceMax: 同时最多的攻城器械数。0：空闲工程师允许多少就多少。需要扩大攻城部队。
-AICTactics_PatrolOrders: 哪些巡逻组加入进攻。
-AICTactics_PatrolOrders_Native: 与游戏相同：只有第一个巡逻组加入进攻。
-AICTactics_PatrolOrders_AllGroups: 所有巡逻组都加入进攻。
-AICTactics_PatrolFormation: 第一组之后的巡逻组去哪里。需要所有组。
-AICTactics_PatrolFormation_Native: 各组自行寻路，与游戏相同。
-AICTactics_PatrolFormation_Wing: 在第一组旁排成一线。
-AICTactics_PatrolFormation_Mirror: 在目标主堡的另一侧。
-AICTactics_PatrolFormation_Routes: 在目标城堡周围和前方。
-AICTactics_PatrolSpacing: 侧翼和镜像阵型中巡逻组之间的格数。
-AICTactics_PatrolExtraGroups: 进攻时额外分出的巡逻组。0 保留领主自己的组。
-AICTactics_PatrolMinSize: 分组后可留下的最小组。适用于额外的巡逻组和护卫组。
-AICTactics_PatrolRadius: 独立路线环与目标城堡的距离。12 是游戏的巡逻环。
-AICTactics_SiegeScreen: 攻城时攻城护卫站在哪里。
-AICTactics_SiegeScreen_Native: 攻城护卫按游戏方式集结。
-AICTactics_SiegeScreen_EngineApproach: 攻城护卫站在工作中的攻城器械前方。
-AICTactics_SiegeScreenForward: 近战护卫站在器械前方的格数。需要攻城器械前方。
-AICTactics_SiegeScreenExtraGroups: 额外的护卫组，各守一台器械。0 保留领主自己的组。需要攻城器械前方。
-AICTactics_SiegeTowerCrew: 护卫部队是否登上攻城塔。
-AICTactics_SiegeTowerCrew_true: 护卫部队登上此领主的攻城塔。
-AICTactics_SiegeTowerCrew_false: 与游戏相同。
-AICTactics_LordHuntRetarget: 此领主是否追击躲进盟友城堡的人类领主。
-AICTactics_LordHuntRetarget_true: 围攻领主藏身的城堡。
-AICTactics_LordHuntRetarget_false: 与游戏相同：进攻领主自己的城堡。
-AICTactics_LordHuntSiege: 军队分兵时哪座城堡承受全面围攻。需要追击逃走的领主。
-AICTactics_LordHuntSiege_HidingCastle: 全面围攻领主藏身的城堡。
-AICTactics_LordHuntSiege_HomeCastle: 全面围攻领主自己的城堡。
-AICTactics_LordHuntSwitchPercent: 进攻中只有剩余兵力不低于此百分比时才更换城堡。需要追击逃走的领主。
-AICTactics_LordHuntShare: 通往人类领主的路打开后，去追他的兵力百分比。0：不追击，与游戏相同。
-AICTactics_LordHuntSplitShare: 派往未受全面围攻的城堡的兵力百分比。需要追击逃走的领主。
-AICTactics_AllyRelief: 此领主是否派兵援助盟友。
-AICTactics_AllyRelief_true: 将部分空闲进攻部队派给遭到进攻的盟友，人类盟友请求时也派。
-AICTactics_AllyRelief_false: 与游戏相同：你请求时派出全部进攻部队，AI 盟友则不派。
-AICTactics_AllyArmySharePercent: 作为援军派出的空闲进攻部队百分比。0 不派，请求时也不派。需要派兵支援盟友。
-AICTactics_AllyReliefMinMonths: 盟友平静后援军至少停留的月数。0：平静一个月后回家。需要派兵支援盟友。
-AICTactics_AllyReliefMaxMonths: '援军最晚在多少个月后回家。需要派兵支援盟友。'
-AICTactics_AllyReliefEnds: '让援军回家的事件。盟友失败或其领主阵亡、无路可走以及达到最长驻留时间时也会回家；一项都不勾选时仅在这些情况下回家。需要派兵支援盟友。'
-AICTactics_AllyReliefEnds_Threatened: '自家受到威胁。'
-AICTactics_AllyReliefEnds_WaveReady: '自己的进攻开始或下一波已就绪。'
-AICTactics_AllyReliefEnds_AllyCalm: '盟友已平静一个月且达到最短驻留时间。'
-AICTactics_AllyReliefTopUp: '新兵是否加入援军。需要派兵支援盟友。'
-AICTactics_AllyReliefTopUp_true: '新兵到达后将援军补充到军队占比。'
-AICTactics_AllyReliefTopUp_false: '只派一批，即出发时的份额；之后的新兵留在家中。'
-AICTactics_AllyReliefPauseMonths: '一次支援后，此领主多少个月内不会主动再次支援。需要派兵支援盟友。'
-AICTactics_AllyReliefGates: 盟友的城门是否为此领主的援军打开。需要派兵支援盟友。
-AICTactics_AllyReliefGates_true: 盟友关闭的城门为援军打开。
-AICTactics_AllyReliefGates_false: 城门保持原状。
-AICTactics_AllyReliefKeep: 此领主的援军站在哪里。需要派兵支援盟友。
-AICTactics_AllyReliefKeep_true: 站在盟友的主堡上，与游戏的援军相同。
-AICTactics_AllyReliefKeep_false: 站在主堡入口处。
-AICTactics_AllyGoods: 此领主是否与盟友分享物资和黄金。
-AICTactics_AllyGoods_true: 与 AI 盟友交换物资和黄金，并向提出请求的人类盟友送黄金。
-AICTactics_AllyGoods_false: 与游戏相同。
-AICTactics_AllyGoldKeep: 此领主在送出任何东西前保留的黄金，被请求时也一样。需要向盟友提供物资。
-AICTactics_AllyRecruitGoldBuffer: 他弱势或受威胁时，盟友给他黄金，直到他的招募黄金阈值再加此值。需要向盟友提供物资。
-AICTactics_AllyGoldSharePercent: 他主动附加到礼物中的富余黄金百分比。0 不附加。需要向盟友提供物资。
-AICTactics_AllyMonthlyGivePercent: 他每月送出的每种物资（含黄金）的百分比。100：无每月上限。需要向盟友提供物资。
+AICTactics_PatrolMode: 突破城墙前，进攻巡逻队如何围绕目标城堡移动。
+AICTactics_PatrolMode_Vanilla: 游戏原生行为：仅第一支巡逻队行动，其余巡逻设置均不生效。
+AICTactics_PatrolMode_Spread: 所有巡逻队均匀分布在城堡周围，并朝同一方向绕行。
+AICTactics_PatrolMode_Routes: 队伍双向绕行、清扫正面，并绕开容易卡住的位置。
+AICTactics_PatrolExtraGroups: 在不增加兵力的前提下，将巡逻部队额外拆成这么多组。仅当每组都不少于最小分组人数时才会拆分；第一组始终巡逻。
+AICTactics_PatrolMinSize: 拆分额外巡逻队或攻城护卫队时，每组至少保留的兵力数。
+AICTactics_PatrolRadius: 巡逻队在目标城墙、塔楼和城门楼外多远的距离绕行。
+AICTactics_SiegeScreen: 攻城器械作业时（攻墙之前），攻城护卫队的站位。
+AICTactics_SiegeScreen_Native: 攻城护卫队一起在各攻城器械间移动。
+AICTactics_SiegeScreen_EngineApproach: 各队分别护卫不同攻城器械，近战居前、远程居旁。
+AICTactics_SiegeScreenForward: 近战攻城护卫队站在每台攻城器械前方朝向目标主堡的格数。远程队伍留在器械旁。
+AICTactics_SiegeScreenExtraGroups: 攻城器械作业时，将攻城护卫额外拆成这么多组以分别掩护器械。不增加兵力，每组至少保留最小分组人数。
+AICTactics_SiegeTowerCrew: 是否让攻城护卫队登上此 AI 驶向城墙的攻城塔。需在 Improved Siegeengines 中启用可登攻城塔。
+AICTactics_SiegeTowerCrew_true: 攻城护卫队登上驶向城墙的攻城塔。
+AICTactics_SiegeTowerCrew_false: 按游戏标准规则登塔。
+AICTactics_BuildingParts: 攻墙阶段，每 6 + N 个目标中有 4 处城墙、2 处塔楼或城门楼和 N 座建筑。留空则由 UCP2-Legacy 的“更积极的 AI 进攻”滑块决定。
+AICTactics_LordHuntRetarget: 进攻人类玩家时，若领主躲进进攻部队无法抵达的盟友城堡，则将攻城转往该城堡。开启时，只有部队能抵达领主才算突破，此前持续猛攻城墙。
+AICTactics_LordHuntRetarget_true: 将攻城转往领主藏身且无法抵达的盟友城堡。
+AICTactics_LordHuntRetarget_false: 绝不进攻盟友城堡，始终留在领主自己的城堡。
+AICTactics_LordHuntSiege: 领主躲在盟友城堡且自家城堡尚存时，决定哪座城堡由攻城器械主攻。
+AICTactics_LordHuntSiege_HidingCastle: 攻城器械前往领主躲藏的盟友城堡。
+AICTactics_LordHuntSiege_HomeCastle: 攻城器械留在领主自己的城堡。
+AICTactics_LordHuntShare: 当人类领主离开主堡且部队可抵达时，这一比例的进攻部队（不含工程师、挖壕兵、云梯兵、地道兵和器械乘员）会直扑领主，其余继续攻城，突破前即生效并叠加于突破后的猛攻。高于 0 时，在部队能抵达领主前持续猛攻城墙。
+AICTactics_LordHuntSplitShare: 躲藏领主的自家城堡尚存时，主力部队中继续进攻另一座城堡的比例。0 表示不分兵。
+AICTactics_LordHuntBreachBuildings: 启用猎杀领主时，突破后主力部队、攻城护卫、先锋和刺客继续沿用建筑目标占比。需启用 UCP2-Legacy 的“更积极的 AI 进攻”。
+AICTactics_LordHuntBreachBuildings_true: 突破后，主力部队、攻城护卫、先锋和刺客继续按建筑占比分兵。
+AICTactics_LordHuntBreachBuildings_false: 突破后的指令保持不变。
+AICTactics_AllyRelief: 将空闲进攻部队派往遇袭盟友，也在人类盟友求援时出兵。
+AICTactics_AllyRelief_true: 向受威胁的盟友以及请求支援的人类盟友派出部分空闲进攻部队。
+AICTactics_AllyRelief_false: 仅在人类求援时派出全部进攻部队，不支援 AI 盟友。
+AICTactics_AllyArmySharePercent: 作为援军派出的空闲进攻部队比例。0 时即使求援也不出兵。
+AICTactics_AllyReliefMinMonths: 主动派出的援军在盟友平静撤回前至少驻留的月数。0 表示平静一个月后撤回。
+AICTactics_AllyReliefMaxMonths: 无论是否仍在交战，援军最多驻留的月数，期满必撤回。
+AICTactics_AllyReliefEnds: 提前召回援军的额外条件。达到最长期限、盟友覆灭或无路可达时必定撤回。
+AICTactics_AllyReliefEnds_Threatened: 有敌军威胁此 AI 自己的主堡。
+AICTactics_AllyReliefEnds_WaveReady: 此 AI 自己的进攻开始或下一波部队已就绪。
+AICTactics_AllyReliefEnds_AllyCalm: 达到最短驻留后，盟友主堡附近连续一个月无敌军。
+AICTactics_AllyReliefTopUp: 援军在外期间，新招募的士兵是否补充进援军。
+AICTactics_AllyReliefTopUp_true: 新兵持续补足援军至设定的出兵占比。
+AICTactics_AllyReliefTopUp_false: 只派出初始队伍，后续新兵留在自家。
+AICTactics_AllyReliefPauseMonths: 一次支援结束后，再次主动派兵前的冷却月数。人类求援不受此限。
+AICTactics_AllyReliefGates: 盟友关闭的城门楼是否为进出的援军开启。
+AICTactics_AllyReliefGates_true: 援军进出时自动开启盟友关闭的城门楼。
+AICTactics_AllyReliefGates_false: 城门楼保持游戏常规控制。
+AICTactics_AllyReliefKeep: 援军驻守在盟友主堡顶部还是主堡入口处。
+AICTactics_AllyReliefKeep_true: 援军站在盟友主堡顶部。
+AICTactics_AllyReliefKeep_false: 援军站在主堡入口处的地面上。
+AICTactics_AllyGoods: 较弱的 AI 向较强盟友请求物资与招募金币；人类仅在请求时获得金币。
+AICTactics_AllyGoods_true: AI 之间互通物资与金币，并响应人类的金币请求。
+AICTactics_AllyGoods_false: 仅按游戏原版交易：只给人类盟友物资，不给金币，AI 之间不互赠。
+AICTactics_AllyGoldKeep: 向盟友赠送金币前（含人类请求）此 AI 为自己保留的最低金币。
+AICTactics_AllyRecruitGoldBuffer: 虚弱或遇袭时，向盟友请求金币直至达到招募黄金阈值加上此数值。
+AICTactics_AllyGoldSharePercent: 仅限 AI 对 AI：响应物资请求时，附赠超出金币保留线部分金币的这一比例（如超出 2000 的 25% 为 500）。人类仅在请求时获得金币。
+AICTactics_AllyMonthlyGivePercent: 此 AI 每月赠予所有盟友合计的库存上限比例，按每种物资和金币分别计算。每月重置；100 表示不限。

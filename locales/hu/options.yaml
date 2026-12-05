@@ -63,10 +63,9 @@ dig: ásás
 hold: helyben maradás
 patrol: járőrözés
 Native: Eredeti
-AllGroups: Minden csoport
-Wing: Szárny
-Mirror: Tükrözött
-Routes: Külön útvonalak
+PatrolVanilla: Egy csoport
+PatrolSpread: Elosztva a vár körül
+PatrolRoutes: Okos útvonalak
 EngineApproach: Az ostromgépek előtt
 HidingCastle: Menedékvár
 HomeCastle: Saját vár
@@ -84,6 +83,7 @@ DuringAttack: Támadás közben
 Default: Alapértelmezett
 PerAttack: Egy támadásra
 UntilDefeated: Legyőzésig
+SwitchDuringAttack: Támadás közben válthat
 Immediate: Azonnali
 AfterProvocation: Provokáció után
 Dynamic: Dinamikus

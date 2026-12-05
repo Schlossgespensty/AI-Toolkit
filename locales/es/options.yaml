@@ -63,10 +63,9 @@ dig: Cavar
 hold: Mantener posición
 patrol: Patrullar
 Native: Original
-AllGroups: Todos los grupos
-Wing: Ala
-Mirror: Espejo
-Routes: Rutas independientes
+PatrolVanilla: Un grupo
+PatrolSpread: Repartidos por el castillo
+PatrolRoutes: Rutas inteligentes
 EngineApproach: Por delante de las máquinas de asedio
 HidingCastle: Castillo refugio
 HomeCastle: Castillo propio
@@ -84,6 +83,7 @@ DuringAttack: Durante el ataque
 Default: Predeterminado
 PerAttack: Durante un ataque
 UntilDefeated: Hasta derrotarlo
+SwitchDuringAttack: Puede cambiar durante el ataque
 Immediate: Inmediato
 AfterProvocation: Tras una provocación
 Dynamic: Dinámico

@@ -810,6 +810,11 @@ AttackTargetCommitment: Cuánto tiempo sigue este señor con el oponente elegido
 AttackTargetCommitment_Default: Como el juego, o como diga la regla de objetivos.
 AttackTargetCommitment_PerAttack: Mantiene un oponente durante todo el ataque.
 AttackTargetCommitment_UntilDefeated: Mantiene un oponente hasta que ese jugador sea derrotado.
+KeepTarget: Cuánto tiempo sigue este señor con el oponente elegido.
+KeepTarget_SwitchDuringAttack: El juego puede elegir otro oponente durante el ataque.
+KeepTarget_PerAttack: Mantiene un oponente durante todo el ataque.
+KeepTarget_UntilDefeated: Mantiene un oponente hasta que ese jugador sea derrotado.
+TargetChoice_Fallback: El objetivo mientras nadie haya atacado a este señor.
 AttackActivation: Cuándo empieza a atacar este señor.
 AttackActivation_Immediate: Ataca y saquea como el juego.
 AttackActivation_AfterProvocation: Sin ataques ni incursiones hasta que un jugador dañe sus tropas; después, el resto de la partida.
@@ -845,60 +850,57 @@ ActualSiegeResourcePayment: Las máquinas de asedio cuestan sus materiales y oro
 CoordinatedSiegeHarassment: Reúne máquinas de asedio y las envía juntas contra objetivos alcanzables.
 SiegeHarassMinEngines: Máquinas de asedio listas antes de que salga un grupo de hostigamiento. Requiere Hostigamiento de asedio coordinado.
 LargerSiegeForces: Construye más máquinas de asedio mientras queden ingenieros libres.
-SiegeForceMax: 'Máximo de máquinas de asedio a la vez. 0: tantas como permitan los ingenieros libres. Requiere Fuerzas de asedio ampliadas.'
-AICTactics_PatrolOrders: Qué grupos de patrulla se unen a un ataque.
-AICTactics_PatrolOrders_Native: 'Como el juego: solo el primer grupo de patrulla se une al ataque.'
-AICTactics_PatrolOrders_AllGroups: Todos los grupos de patrulla se unen al ataque.
-AICTactics_PatrolFormation: Adónde van los grupos de patrulla tras el primero. Requiere Todos los grupos.
-AICTactics_PatrolFormation_Native: Cada grupo busca su camino, como en el juego.
-AICTactics_PatrolFormation_Wing: En línea junto al primer grupo.
-AICTactics_PatrolFormation_Mirror: Al otro lado de la torre del homenaje objetivo.
-AICTactics_PatrolFormation_Routes: Alrededor y delante del castillo objetivo.
-AICTactics_PatrolSpacing: Casillas entre grupos de patrulla en Ala y Espejo.
-AICTactics_PatrolExtraGroups: Grupos de patrulla extra que se separan durante un ataque. 0 mantiene los grupos propios del señor.
-AICTactics_PatrolMinSize: Grupo más pequeño que puede dejar una división. Se aplica a grupos extra de patrulla y de escolta.
-AICTactics_PatrolRadius: Distancia al castillo objetivo del anillo de Rutas independientes. 12 es el anillo de patrulla del juego.
-AICTactics_SiegeScreen: Dónde se coloca la escolta de asedio durante un asedio.
-AICTactics_SiegeScreen_Native: La escolta de asedio se reúne como en el juego.
-AICTactics_SiegeScreen_EngineApproach: La escolta de asedio se coloca delante de las máquinas mientras trabajan.
-AICTactics_SiegeScreenForward: Casillas delante de las máquinas donde se coloca la escolta cuerpo a cuerpo. Requiere Por delante de las máquinas de asedio.
-AICTactics_SiegeScreenExtraGroups: Grupos de escolta extra, cada uno en su máquina. 0 mantiene los grupos propios del señor. Requiere Por delante de las máquinas de asedio.
-AICTactics_SiegeTowerCrew: Si las tropas de escolta suben a las torres de asedio.
-AICTactics_SiegeTowerCrew_true: Las tropas de escolta suben a las torres de asedio de este señor.
-AICTactics_SiegeTowerCrew_false: Como el juego.
-AICTactics_LordHuntRetarget: Si este señor sigue a un señor humano que se esconde en el castillo de un aliado.
-AICTactics_LordHuntRetarget_true: Asedia el castillo donde se esconde el señor.
-AICTactics_LordHuntRetarget_false: 'Como el juego: ataca el castillo propio del señor.'
-AICTactics_LordHuntSiege: Qué castillo recibe el asedio completo cuando el ejército se divide. Requiere Perseguir al señor que huye.
-AICTactics_LordHuntSiege_HidingCastle: El asedio completo va al castillo donde se esconde el señor.
-AICTactics_LordHuntSiege_HomeCastle: El asedio completo va al castillo propio del señor.
-AICTactics_LordHuntSwitchPercent: Cambia de castillo durante un ataque solo mientras quede este porcentaje del ejército. Requiere Perseguir al señor que huye.
-AICTactics_LordHuntShare: 'Porcentaje del ejército que va a por el señor humano cuando el camino está abierto. 0: sin caza, como el juego.'
-AICTactics_LordHuntSplitShare: Porcentaje del ejército enviado al castillo sin el asedio completo. Requiere Perseguir al señor que huye.
-AICTactics_AllyRelief: Si este señor ayuda a sus aliados con tropas.
-AICTactics_AllyRelief_true: Envía parte del ejército de ataque inactivo a un aliado atacado, y cuando lo pide un aliado humano.
-AICTactics_AllyRelief_false: 'Como el juego: todas las tropas de ataque cuando lo pides, nada para aliados IA.'
-AICTactics_AllyArmySharePercent: Porcentaje del ejército de ataque inactivo enviado como ayuda. 0 no envía nada, ni siquiera si se pide. Requiere Enviar tropas para ayudar a aliados.
-AICTactics_AllyReliefMinMonths: 'Meses que la ayuda se queda como mínimo cuando el aliado está tranquilo. 0: vuelve tras un mes tranquilo. Requiere Enviar tropas para ayudar a aliados.'
-AICTactics_AllyReliefMaxMonths: 'Meses tras los que la ayuda vuelve a casa como muy tarde. Requiere Enviar tropas para ayudar a aliados.'
-AICTactics_AllyReliefEnds: 'Sucesos que hacen volver la ayuda. También vuelve si el aliado se pierde o su señor muere, si no queda ruta y tras la estancia máxima; sin ninguno marcado, solo entonces. Requiere Enviar tropas para ayudar a aliados.'
-AICTactics_AllyReliefEnds_Threatened: 'Su propio hogar está amenazado.'
-AICTactics_AllyReliefEnds_WaveReady: 'Empieza su propio ataque o su siguiente oleada está lista.'
-AICTactics_AllyReliefEnds_AllyCalm: 'El aliado lleva un mes tranquilo y se alcanzó la estancia mínima.'
-AICTactics_AllyReliefTopUp: 'Si los nuevos reclutas se unen a la ayuda. Requiere Enviar tropas para ayudar a aliados.'
-AICTactics_AllyReliefTopUp_true: 'Los reclutas completan la ayuda hasta la parte del ejército al llegar.'
-AICTactics_AllyReliefTopUp_false: 'Un solo grupo, la parte al partir; los reclutas posteriores se quedan en casa.'
-AICTactics_AllyReliefPauseMonths: 'Meses tras una ayuda antes de que este señor vuelva a ayudar sin que se lo pidan. Requiere Enviar tropas para ayudar a aliados.'
-AICTactics_AllyReliefGates: Si las puertas del aliado se abren para la ayuda de este señor. Requiere Enviar tropas para ayudar a aliados.
-AICTactics_AllyReliefGates_true: La puerta cerrada del aliado se abre para la ayuda.
-AICTactics_AllyReliefGates_false: Las puertas quedan como están.
-AICTactics_AllyReliefKeep: Dónde se coloca la ayuda de este señor. Requiere Enviar tropas para ayudar a aliados.
-AICTactics_AllyReliefKeep_true: Sobre la torre del homenaje del aliado, como la ayuda del juego.
-AICTactics_AllyReliefKeep_false: En la entrada de la torre del homenaje.
-AICTactics_AllyGoods: Si este señor comparte bienes y oro con sus aliados.
-AICTactics_AllyGoods_true: Intercambia bienes y oro con aliados IA y envía oro a un aliado humano que lo pide.
-AICTactics_AllyGoods_false: Como el juego.
-AICTactics_AllyGoldKeep: Oro que este señor guarda antes de dar nada, también cuando se le pide. Requiere Suministrar bienes a los aliados.
-AICTactics_AllyRecruitGoldBuffer: Cuando es débil o está amenazado, los aliados le dan oro hasta su umbral de oro para reclutar más este valor. Requiere Suministrar bienes a los aliados.
-AICTactics_AllyGoldSharePercent: Porcentaje de su oro sobrante que añade sin que se lo pidan a un regalo. 0 no añade nada. Requiere Suministrar bienes a los aliados.
-AICTactics_AllyMonthlyGivePercent: 'Porcentaje de cada bien, oro incluido, que regala por mes. 100: sin límite mensual. Requiere Suministrar bienes a los aliados.'
+AICTactics_PatrolMode: Cómo se mueven los grupos de patrulla alrededor del castillo objetivo antes de la brecha.
+AICTactics_PatrolMode_Vanilla: 'Comportamiento del juego: solo sale el primer grupo de patrulla y el resto de ajustes no aplica.'
+AICTactics_PatrolMode_Spread: Todos los grupos se reparten por igual alrededor del castillo y lo rodean en la misma dirección.
+AICTactics_PatrolMode_Routes: Los grupos rodean en ambos sentidos, barren el frente y esquivan puntos atascados.
+AICTactics_PatrolExtraGroups: Divide las tropas de patrulla en tantos grupos más sin añadir tropas. Solo se separa un grupo si todos conservan al menos el tamaño mínimo; el primero patrulla siempre.
+AICTactics_PatrolMinSize: Mínimo de tropas que debe conservar cada grupo al dividir patrullas o defensa del asedio.
+AICTactics_PatrolRadius: A qué distancia por fuera de las murallas, torres y cuerpos de guardia del objetivo circulan las patrullas.
+AICTactics_SiegeScreen: Dónde se coloca la defensa del asedio mientras actúan las máquinas de asedio, antes del asalto a las murallas.
+AICTactics_SiegeScreen_Native: La defensa del asedio va junta de máquina en máquina.
+AICTactics_SiegeScreen_EngineApproach: Los grupos protegen máquinas distintas, cuerpo a cuerpo delante y a distancia junto a ellas.
+AICTactics_SiegeScreenForward: Casillas por delante de cada máquina de asedio hacia la torre del homenaje donde se sitúa la defensa cuerpo a cuerpo. Los tiradores se quedan en la máquina.
+AICTactics_SiegeScreenExtraGroups: Divide la defensa del asedio en tantos grupos más para cubrir máquinas distintas mientras trabajan. No añade tropas; cada grupo conserva al menos el tamaño mínimo.
+AICTactics_SiegeTowerCrew: Si la defensa del asedio sube a las torres de asedio de esta IA hacia la muralla. Requiere torres escalables en Improved Siegeengines.
+AICTactics_SiegeTowerCrew_true: La defensa del asedio embarca en las torres que avanzan hacia la muralla.
+AICTactics_SiegeTowerCrew_false: Embarque estándar del juego.
+AICTactics_BuildingParts: En el asalto a las murallas, de cada 6 + N objetivos, 4 son murallas, 2 torres o cuerpos de guardia y N edificios. Vacío usa el deslizador "Ataques de la IA más activos" de UCP2-Legacy.
+AICTactics_LordHuntRetarget: Contra un jugador humano, traslada el asedio al castillo de un aliado si el señor se oculta allí fuera de alcance. Activo, la brecha solo cuenta cuando una tropa puede alcanzar al señor; hasta entonces siguen asaltando murallas.
+AICTactics_LordHuntRetarget_true: Traslada el asedio al castillo aliado donde el señor se oculta fuera de alcance.
+AICTactics_LordHuntRetarget_false: Nunca ataca un castillo aliado; permanece en el castillo del propio señor.
+AICTactics_LordHuntSiege: Cuando el señor se oculta en un aliado mientras su propio castillo sigue en pie, elige qué castillo recibe las máquinas de asedio.
+AICTactics_LordHuntSiege_HidingCastle: Las máquinas de asedio van al castillo aliado donde se oculta el señor.
+AICTactics_LordHuntSiege_HomeCastle: Las máquinas de asedio se quedan en el castillo propio del señor.
+AICTactics_LordHuntShare: Cuando un señor humano está fuera de su torre del homenaje y al alcance, esta parte de las tropas de ataque (sin ingenieros, cavadores, escaladores, zapadores ni dotaciones de asedio) corre tras él mientras el resto sigue asaltando, incluso antes de la brecha y además del asalto posterior. Por encima de 0, las murallas siguen bajo asalto hasta que una tropa pueda alcanzarlo.
+AICTactics_LordHuntSplitShare: Mientras el castillo propio del señor oculto siga en pie, esta parte del ejército principal sigue atacando el otro castillo. 0 no divide el ejército.
+AICTactics_LordHuntBreachBuildings: Con la caza al señor activa, mantiene la cuota de edificios tras la brecha para el ejército principal, la defensa del asedio, la vanguardia y los asesinos. Requiere "Ataques de la IA más activos" de UCP2-Legacy.
+AICTactics_LordHuntBreachBuildings_true: Ejército principal, defensa del asedio, vanguardia y asesinos mantienen la cuota de edificios tras la brecha.
+AICTactics_LordHuntBreachBuildings_false: Las órdenes tras la brecha no cambian.
+AICTactics_AllyRelief: Envía tropas de ataque inactivas a un aliado cuyo castillo esté bajo ataque, y cuando un aliado humano lo pide.
+AICTactics_AllyRelief_true: Envía parte del ejército de ataque inactivo a aliados amenazados y por petición humana.
+AICTactics_AllyRelief_false: Envía todas las tropas de ataque si un humano lo pide, nada a aliados de la IA.
+AICTactics_AllyArmySharePercent: Parte del ejército de ataque inactivo enviada como socorro. 0 no envía nada, ni siquiera cuando se pide.
+AICTactics_AllyReliefMinMonths: Meses que permanece un socorro no pedido antes de que un aliado en calma lo devuelva. 0 regresa tras un mes en calma.
+AICTactics_AllyReliefMaxMonths: Meses tras los cuales el socorro regresa siempre a casa, incluso en combate.
+AICTactics_AllyReliefEnds: Eventos adicionales que hacen volver al socorro antes. Siempre regresa por estancia máxima, pérdida del aliado o falta de ruta.
+AICTactics_AllyReliefEnds_Threatened: Un ejército enemigo amenaza la torre del homenaje propia de esta IA.
+AICTactics_AllyReliefEnds_WaveReady: Empieza su propio ataque o está lista la siguiente oleada.
+AICTactics_AllyReliefEnds_AllyCalm: Sin ejército enemigo cerca de la torre del homenaje del aliado durante un mes, cumplida la estancia mínima.
+AICTactics_AllyReliefTopUp: Si los nuevos reclutas se unen al socorro mientras está fuera.
+AICTactics_AllyReliefTopUp_true: Los nuevos reclutas reponen el socorro hasta su cuota de ejército.
+AICTactics_AllyReliefTopUp_false: Solo va el grupo inicial; los reclutas posteriores se quedan en casa.
+AICTactics_AllyReliefPauseMonths: Meses tras un socorro antes de volver a ayudar sin petición. Las peticiones humanas ignoran esto.
+AICTactics_AllyReliefGates: Si el cuerpo de guardia cerrado del aliado se abre para dejar entrar y salir al socorro.
+AICTactics_AllyReliefGates_true: El cuerpo de guardia cerrado del aliado se abre al entrar y salir el socorro.
+AICTactics_AllyReliefGates_false: Los cuerpos de guardia quedan bajo el control normal del juego.
+AICTactics_AllyReliefKeep: Si las tropas de socorro se colocan sobre la torre del homenaje aliada o en su entrada.
+AICTactics_AllyReliefKeep_true: El socorro se sitúa sobre la torre del homenaje del aliado.
+AICTactics_AllyReliefKeep_false: El socorro se sitúa en el suelo, ante la entrada de la torre del homenaje.
+AICTactics_AllyGoods: Las IA más pobres piden bienes y oro de reclutamiento a aliados más fuertes; los humanos reciben oro cuando lo piden.
+AICTactics_AllyGoods_true: Las IA comparten bienes y oro con aliados y atienden peticiones humanas de oro.
+AICTactics_AllyGoods_false: 'Solo comercio del juego: bienes para aliados humanos, sin oro ni envíos entre IA.'
+AICTactics_AllyGoldKeep: Oro que conserva esta IA antes de dar nada a un aliado, también ante peticiones humanas.
+AICTactics_AllyRecruitGoldBuffer: Cuando está débil o atacada, pide a sus aliados oro hasta el Umbral de oro para reclutar más esta cantidad.
+AICTactics_AllyGoldSharePercent: 'Solo entre IA: añade esta parte del oro por encima de la Reserva de oro a un envío de bienes pedido (p. ej., 25 % de 2000 sobrantes = 500). Los humanos solo reciben oro si lo piden.'
+AICTactics_AllyMonthlyGivePercent: Porcentaje máximo de existencias que esta IA da al mes entre todos los aliados, por bien y por oro. Se reinicia cada mes; 100 quita el límite.

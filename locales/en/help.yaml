@@ -980,6 +980,11 @@ AttackTargetCommitment: How long this lord stays with the chosen opponent. Older
 AttackTargetCommitment_Default: As the game does, or as the targeting rule says.
 AttackTargetCommitment_PerAttack: Keeps one opponent for the whole attack.
 AttackTargetCommitment_UntilDefeated: Keeps one opponent until that player is defeated.
+KeepTarget: How long this lord stays with the chosen opponent.
+KeepTarget_SwitchDuringAttack: The game may choose another opponent while the attack runs.
+KeepTarget_PerAttack: Keeps one opponent for the whole attack.
+KeepTarget_UntilDefeated: Keeps one opponent until that player is defeated.
+TargetChoice_Fallback: The target while nobody has attacked this lord.
 AttackActivation: When this lord starts attacking.
 AttackActivation_Immediate: Attacks and raids as the game does.
 AttackActivation_AfterProvocation: No attacks or raids until a player hurts this lord's troops; then for the rest of the match.
@@ -1015,60 +1020,57 @@ ActualSiegeResourcePayment: Siege engines cost their materials and gold before t
 CoordinatedSiegeHarassment: Gathers siege engines and sends them against reachable targets together.
 SiegeHarassMinEngines: Ready siege engines before a harassment group leaves. Needs Coordinated siege harassment.
 LargerSiegeForces: Builds more siege engines while free engineers remain.
-SiegeForceMax: 'Most siege engines at once. 0: as many as free engineers allow. Needs Larger siege forces.'
-AICTactics_PatrolOrders: Which patrol groups join an attack.
-AICTactics_PatrolOrders_Native: 'As the game does: only the first patrol group joins the attack.'
-AICTactics_PatrolOrders_AllGroups: Every patrol group joins the attack.
-AICTactics_PatrolFormation: Where the patrol groups after the first go. Needs All groups.
-AICTactics_PatrolFormation_Native: Each group finds its own way, as the game does.
-AICTactics_PatrolFormation_Wing: Beside the first group in a line.
-AICTactics_PatrolFormation_Mirror: On the other side of the target keep.
-AICTactics_PatrolFormation_Routes: Around and in front of the target castle.
-AICTactics_PatrolSpacing: Tiles between patrol groups in Wing and Mirror.
-AICTactics_PatrolExtraGroups: Extra patrol groups split off during an attack. 0 keeps the lord's own groups.
-AICTactics_PatrolMinSize: Smallest group a split may leave. Applies to extra patrol and siege escort groups.
-AICTactics_PatrolRadius: Distance from the target castle of the Independent routes ring. 12 is the game's patrol ring.
-AICTactics_SiegeScreen: Where the siege escort stands during a siege.
-AICTactics_SiegeScreen_Native: The siege escort gathers as the game does.
-AICTactics_SiegeScreen_EngineApproach: The siege escort stands in front of the siege engines while they work.
-AICTactics_SiegeScreenForward: Tiles in front of the engines where the melee siege escort stands. Needs Ahead of siege engines.
-AICTactics_SiegeScreenExtraGroups: Extra siege escort groups, each at its own engine. 0 keeps the lord's own groups. Needs Ahead of siege engines.
-AICTactics_SiegeTowerCrew: Whether siege escort troops ride the siege towers.
-AICTactics_SiegeTowerCrew_true: Siege escort troops board this lord's siege towers.
-AICTactics_SiegeTowerCrew_false: As the game does.
-AICTactics_LordHuntRetarget: Whether this lord follows a human lord who hides in an ally's castle.
-AICTactics_LordHuntRetarget_true: Sieges the castle where the lord hides.
-AICTactics_LordHuntRetarget_false: 'As the game does: attacks the lord''s own castle.'
-AICTactics_LordHuntSiege: Which castle gets the full siege when the army splits. Needs Pursue a fleeing lord.
-AICTactics_LordHuntSiege_HidingCastle: The full siege goes to the castle where the lord hides.
-AICTactics_LordHuntSiege_HomeCastle: The full siege goes to the lord's own castle.
-AICTactics_LordHuntSwitchPercent: Changes castles during an attack only while this percent of the army remains. Needs Pursue a fleeing lord.
-AICTactics_LordHuntShare: 'Percent of the army that goes for the human lord once the way to him is open. 0: no hunt, as the game does.'
-AICTactics_LordHuntSplitShare: Percent of the army sent to the castle without the full siege. Needs Pursue a fleeing lord.
-AICTactics_AllyRelief: Whether this lord helps allies with troops.
-AICTactics_AllyRelief_true: Sends part of the idle attack army to an ally under attack, and when a human ally asks.
-AICTactics_AllyRelief_false: 'As the game does: every attack troop when you ask, nothing for AI allies.'
-AICTactics_AllyArmySharePercent: Percent of the idle attack army sent as help. 0 sends none, also when asked. Needs Send troops to help allies.
-AICTactics_AllyReliefMinMonths: 'Months the help stays at least once the ally is calm. 0: home after one calm month. Needs Send troops to help allies.'
-AICTactics_AllyReliefMaxMonths: 'Months after which the help goes home at the latest. Needs Send troops to help allies.'
-AICTactics_AllyReliefEnds: 'Events that bring the help home. It also returns when the ally is lost or its lord dies, when no route is left and after the maximum stay; with none ticked, only then. Needs Send troops to help allies.'
-AICTactics_AllyReliefEnds_Threatened: 'Its own home is threatened.'
-AICTactics_AllyReliefEnds_WaveReady: 'Its own attack starts or its next wave is ready.'
-AICTactics_AllyReliefEnds_AllyCalm: 'The ally has been calm for a month and the minimum stay is reached.'
-AICTactics_AllyReliefTopUp: 'Whether new recruits join the help. Needs Send troops to help allies.'
-AICTactics_AllyReliefTopUp_true: 'Recruits refill the help up to the army share as they arrive.'
-AICTactics_AllyReliefTopUp_false: 'One group, the share at departure; later recruits stay home.'
-AICTactics_AllyReliefPauseMonths: 'Months after a relief before this lord helps again unasked. Needs Send troops to help allies.'
-AICTactics_AllyReliefGates: Whether the ally's gates open for this lord's help. Needs Send troops to help allies.
-AICTactics_AllyReliefGates_true: The ally's shut gate opens for the help.
-AICTactics_AllyReliefGates_false: Gates stay as they are.
-AICTactics_AllyReliefKeep: Where this lord's help stands. Needs Send troops to help allies.
-AICTactics_AllyReliefKeep_true: On the ally's keep, as the game's help does.
-AICTactics_AllyReliefKeep_false: At the keep's entrance.
-AICTactics_AllyGoods: Whether this lord shares goods and gold with allies.
-AICTactics_AllyGoods_true: Trades goods and gold with AI allies and sends gold to a human ally who asks.
-AICTactics_AllyGoods_false: As the game does.
-AICTactics_AllyGoldKeep: Gold this lord keeps before giving any away, also when asked. Needs Supply allies with goods.
-AICTactics_AllyRecruitGoldBuffer: When he is weak or threatened, allies give him gold up to his recruitment gold threshold plus this. Needs Supply allies with goods.
-AICTactics_AllyGoldSharePercent: Percent of his spare gold added unasked to a gift. 0 adds none. Needs Supply allies with goods.
-AICTactics_AllyMonthlyGivePercent: 'Percent of each good, gold included, he gives away per month. 100: no monthly limit. Needs Supply allies with goods.'
+AICTactics_PatrolMode: How attack patrol groups move around the target castle before the breach.
+AICTactics_PatrolMode_Vanilla: 'Game behaviour: only the first patrol group goes, and the other patrol settings do not apply.'
+AICTactics_PatrolMode_Spread: All patrol groups spread evenly around the castle and circle it in the same direction.
+AICTactics_PatrolMode_Routes: Groups circle both ways, sweep the front, and step around stuck spots.
+AICTactics_PatrolExtraGroups: Splits patrol troops into this many more groups without adding troops. A group splits off only while every group keeps at least Minimum group size; the first group always patrols.
+AICTactics_PatrolMinSize: Fewest troops each group must keep when splitting extra patrol or siege defence groups.
+AICTactics_PatrolRadius: How far outside the target's walls, towers and gatehouses the patrols circle.
+AICTactics_SiegeScreen: Where siege defence groups stand while siege engines work, before the wall assault.
+AICTactics_SiegeScreen_Native: Siege defence moves together from engine to engine.
+AICTactics_SiegeScreen_EngineApproach: Groups guard separate siege engines, melee ahead and ranged beside them.
+AICTactics_SiegeScreenForward: Tiles ahead of each siege engine where melee siege defence stands, toward the target keep. Ranged groups stay at the engine.
+AICTactics_SiegeScreenExtraGroups: Splits siege defence into this many more groups to guard separate engines while they work. No troops are added; each group keeps at least Minimum group size.
+AICTactics_SiegeTowerCrew: Whether siege defence troops ride this AI's siege towers to the walls. Needs climbable siege towers in Improved Siegeengines.
+AICTactics_SiegeTowerCrew_true: Siege defence troops board siege towers moving to the walls.
+AICTactics_SiegeTowerCrew_false: Standard tower boarding.
+AICTactics_BuildingParts: 'In the wall assault, of every 6 + N targets, 4 are walls, 2 towers or gatehouses and N buildings. Empty uses UCP2-Legacy''s "More active AI attacks" slider.'
+AICTactics_LordHuntRetarget: Against a human player, moves the siege to an ally's castle if the lord hides there out of reach. While on, the breach counts only once a troop can reach the lord; until then, walls stay under assault.
+AICTactics_LordHuntRetarget_true: Moves the siege to the ally's castle where the lord hides out of reach.
+AICTactics_LordHuntRetarget_false: Never attacks an ally's castle; stays on the lord's own castle.
+AICTactics_LordHuntSiege: When the lord hides at an ally while his own castle still stands, chooses which castle gets the siege engines.
+AICTactics_LordHuntSiege_HidingCastle: Siege engines go to the ally's castle where the lord hides.
+AICTactics_LordHuntSiege_HomeCastle: Siege engines stay on the lord's own castle.
+AICTactics_LordHuntShare: When a human lord is off his keep and reachable, this share of attack troops (not engineers, diggers, laddermen, tunnellers or siege crews) rushes him while others keep assaulting, also before the breach and on top of the post-breach rush. Above 0, walls stay under assault until a troop can reach him.
+AICTactics_LordHuntSplitShare: While the hiding lord's own castle still stands, this share of the main army keeps attacking the other castle. 0 sends no split troops.
+AICTactics_LordHuntBreachBuildings: 'When lord hunt is active, keeps Building share going after the breach for the main army, siege defence, vanguard and assassins. Needs UCP2-Legacy''s "More active AI attacks".'
+AICTactics_LordHuntBreachBuildings_true: Main army, siege defence, vanguard and assassins keep the building share after the breach.
+AICTactics_LordHuntBreachBuildings_false: Post-breach orders stay unchanged.
+AICTactics_AllyRelief: Sends idle attack troops to an ally whose castle is under attack, and when a human ally asks.
+AICTactics_AllyRelief_true: Sends part of the idle attack army to threatened allies and on human request.
+AICTactics_AllyRelief_false: Sends all attack troops on human request, nothing for AI allies.
+AICTactics_AllyArmySharePercent: Share of the idle attack army sent as relief. 0 sends none, even when asked.
+AICTactics_AllyReliefMinMonths: Months unrequested relief stays before a calm ally sends it home. 0 returns after one calm month.
+AICTactics_AllyReliefMaxMonths: Months after which relief always returns home, even during fighting.
+AICTactics_AllyReliefEnds: Extra events that call relief home early. Relief always returns on max stay, lost ally or no route.
+AICTactics_AllyReliefEnds_Threatened: An enemy army threatens this AI's own keep.
+AICTactics_AllyReliefEnds_WaveReady: This AI's own attack starts or its next wave is ready.
+AICTactics_AllyReliefEnds_AllyCalm: No enemy army near the ally's keep for a month, once the minimum stay is reached.
+AICTactics_AllyReliefTopUp: Whether new recruits join the relief while it is out.
+AICTactics_AllyReliefTopUp_true: New recruits refill the relief up to its army share.
+AICTactics_AllyReliefTopUp_false: Only the starting group goes; later recruits stay home.
+AICTactics_AllyReliefPauseMonths: Months after a relief before this AI helps unasked again. Human requests ignore this.
+AICTactics_AllyReliefGates: Whether an ally's shut gatehouse opens so relief troops can enter and leave.
+AICTactics_AllyReliefGates_true: Ally's shut gatehouse opens for entering and leaving relief.
+AICTactics_AllyReliefGates_false: Gatehouses stay under normal game control.
+AICTactics_AllyReliefKeep: Whether relief troops stand on top of the ally's keep or at its entrance.
+AICTactics_AllyReliefKeep_true: Relief stands on top of the ally's keep.
+AICTactics_AllyReliefKeep_false: Relief stands on the ground at the keep entrance.
+AICTactics_AllyGoods: Poorer AIs ask stronger allies for goods and recruit gold; humans get gold when they ask.
+AICTactics_AllyGoods_true: AIs trade goods and gold with allies, and answer human gold requests.
+AICTactics_AllyGoods_false: 'Game trade only: goods for human allies, no gold or AI-to-AI gifts.'
+AICTactics_AllyGoldKeep: Gold this AI keeps for itself before giving any to an ally, including when a human asks.
+AICTactics_AllyRecruitGoldBuffer: When weak or under attack, asks allies for gold up to Recruit Gold Threshold plus this amount.
+AICTactics_AllyGoldSharePercent: 'AI-to-AI only: adds this share of gold above Gold reserve to a requested goods gift (e.g. 25% of 2000 spare = 500). Humans get gold only when they ask.'
+AICTactics_AllyMonthlyGivePercent: Max share of stock this AI gives per month across all allies, per good and gold. Resets each month; 100 removes the limit.

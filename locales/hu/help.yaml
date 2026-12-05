@@ -891,6 +891,11 @@ AttackTargetCommitment: Meddig marad ez a lord a választott ellenfélnél. Rég
 AttackTargetCommitment_Default: Ahogy a játék, vagy ahogy a célzási szabály mondja.
 AttackTargetCommitment_PerAttack: Egy ellenfelet tart az egész támadás alatt.
 AttackTargetCommitment_UntilDefeated: Egy ellenfelet tart, amíg azt a játékost le nem győzik.
+KeepTarget: Meddig marad ez a lord a választott ellenfélnél.
+KeepTarget_SwitchDuringAttack: A játék a támadás közben másik ellenfelet választhat.
+KeepTarget_PerAttack: Egy ellenfelet tart az egész támadás alatt.
+KeepTarget_UntilDefeated: Egy ellenfelet tart, amíg azt a játékost le nem győzik.
+TargetChoice_Fallback: A célpont, amíg senki sem támadta meg ezt a lordot.
 AttackActivation: Mikor kezd támadni ez a lord.
 AttackActivation_Immediate: Úgy támad és portyázik, ahogy a játék.
 AttackActivation_AfterProvocation: Nincs támadás vagy portya, amíg egy játékos nem sebzi a csapatait; utána a meccs végéig.
@@ -926,60 +931,57 @@ ActualSiegeResourcePayment: Az ostromgépek az építés előtt anyagba és aran
 CoordinatedSiegeHarassment: Összegyűjti az ostromgépeket, és együtt küldi őket elérhető célokra.
 SiegeHarassMinEngines: Kész ostromgépek, mielőtt egy zaklatócsoport elindul. Összehangolt ostromtűz kell hozzá.
 LargerSiegeForces: Több ostromgépet épít, amíg vannak szabad mérnökök.
-SiegeForceMax: 'Legtöbb ostromgép egyszerre. 0: amennyit a szabad mérnökök engednek. Nagyobb ostromsereg kell hozzá.'
-AICTactics_PatrolOrders: Mely járőrcsoportok csatlakoznak a támadáshoz.
-AICTactics_PatrolOrders_Native: 'Ahogy a játék: csak az első járőrcsoport csatlakozik.'
-AICTactics_PatrolOrders_AllGroups: Minden járőrcsoport csatlakozik a támadáshoz.
-AICTactics_PatrolFormation: Hová mennek a járőrcsoportok az első után. Minden csoport kell hozzá.
-AICTactics_PatrolFormation_Native: Minden csoport maga keres utat, ahogy a játékban.
-AICTactics_PatrolFormation_Wing: Vonalban az első csoport mellett.
-AICTactics_PatrolFormation_Mirror: A célpont lakótornyának túloldalán.
-AICTactics_PatrolFormation_Routes: A célvár körül és előtt.
-AICTactics_PatrolSpacing: Mezők a járőrcsoportok között Szárny és Tükrözött alakzatban.
-AICTactics_PatrolExtraGroups: Támadás közben leváló plusz járőrcsoportok. 0 a lord saját csoportjait tartja.
-AICTactics_PatrolMinSize: A legkisebb csoport, amit egy szétválás hagyhat. Plusz járőr- és kíséretcsoportokra vonatkozik.
-AICTactics_PatrolRadius: A Külön útvonalak gyűrű távolsága a célvártól. 12 a játék járőrgyűrűje.
-AICTactics_SiegeScreen: Hol áll az ostromkíséret ostrom közben.
-AICTactics_SiegeScreen_Native: Az ostromkíséret úgy gyűlik, ahogy a játékban.
-AICTactics_SiegeScreen_EngineApproach: Az ostromkíséret a dolgozó ostromgépek előtt áll.
-AICTactics_SiegeScreenForward: Mezők a gépek előtt, ahol a közelharci kíséret áll. Az ostromgépek előtt kell hozzá.
-AICTactics_SiegeScreenExtraGroups: Plusz kíséretcsoportok, mindegyik a saját gépénél. 0 a lord saját csoportjait tartja. Az ostromgépek előtt kell hozzá.
-AICTactics_SiegeTowerCrew: Utaznak-e kísérőcsapatok az ostromtornyokban.
-AICTactics_SiegeTowerCrew_true: A kísérőcsapatok beszállnak e lord ostromtornyaiba.
-AICTactics_SiegeTowerCrew_false: Ahogy a játék.
-AICTactics_LordHuntRetarget: Követi-e ez a lord az emberi lordot, aki egy szövetséges várában bújik el.
-AICTactics_LordHuntRetarget_true: Ostromolja a várat, ahol a lord rejtőzik.
-AICTactics_LordHuntRetarget_false: 'Ahogy a játék: a lord saját várát támadja.'
-AICTactics_LordHuntSiege: Melyik vár kapja a teljes ostromot, ha a sereg kettéválik. Menekülő lord üldözése kell hozzá.
-AICTactics_LordHuntSiege_HidingCastle: A teljes ostrom a várra megy, ahol a lord rejtőzik.
-AICTactics_LordHuntSiege_HomeCastle: A teljes ostrom a lord saját várára megy.
-AICTactics_LordHuntSwitchPercent: Támadás közben csak akkor vált várat, ha a sereg ennyi százaléka megmaradt. Menekülő lord üldözése kell hozzá.
-AICTactics_LordHuntShare: 'A sereg hány százaléka megy az emberi lordra, amint az út nyitva. 0: nincs vadászat, ahogy a játékban.'
-AICTactics_LordHuntSplitShare: A sereg százaléka, amely a teljes ostrom nélküli várhoz megy. Menekülő lord üldözése kell hozzá.
-AICTactics_AllyRelief: Segít-e ez a lord csapatokkal a szövetségeseknek.
-AICTactics_AllyRelief_true: A tétlen támadó sereg egy részét a megtámadott szövetségeshez küldi, és ha egy emberi szövetséges kéri.
-AICTactics_AllyRelief_false: 'Ahogy a játék: kérésre minden támadó csapat, MI-szövetségesnek semmi.'
-AICTactics_AllyArmySharePercent: A tétlen támadó sereg segítségül küldött százaléka. 0 senkit sem küld, kérésre sem. Csapatok küldése a szövetségeseknek kell hozzá.
-AICTactics_AllyReliefMinMonths: 'Hány hónapig marad legalább a segítség, ha a szövetségesnél nyugalom van. 0: egy nyugodt hónap után haza. Csapatok küldése a szövetségeseknek kell hozzá.'
-AICTactics_AllyReliefMaxMonths: 'Hány hónap után tér haza a segítség legkésőbb. Csapatok küldése a szövetségeseknek kell hozzá.'
-AICTactics_AllyReliefEnds: 'Események, amelyek hazahozzák a segítséget. Akkor is hazatér, ha a szövetséges elveszett vagy lordja meghalt, ha nincs út, és a leghosszabb tartózkodás után; ha egy sincs bejelölve, csak ekkor. Csapatok küldése a szövetségeseknek kell hozzá.'
-AICTactics_AllyReliefEnds_Threatened: 'Saját otthonát veszély fenyegeti.'
-AICTactics_AllyReliefEnds_WaveReady: 'Saját támadása indul, vagy következő hulláma kész.'
-AICTactics_AllyReliefEnds_AllyCalm: 'A szövetségesnél egy hónapja nyugalom van, és letelt a legrövidebb tartózkodás.'
-AICTactics_AllyReliefTopUp: 'Csatlakoznak-e az új újoncok a segítséghez. Csapatok küldése a szövetségeseknek kell hozzá.'
-AICTactics_AllyReliefTopUp_true: 'Az érkező újoncok a seregrészig feltöltik a segítséget.'
-AICTactics_AllyReliefTopUp_false: 'Egy csoport, az induláskori rész; a későbbi újoncok otthon maradnak.'
-AICTactics_AllyReliefPauseMonths: 'Hány hónapig nem segít ez a lord kérés nélkül egy segítség után. Csapatok küldése a szövetségeseknek kell hozzá.'
-AICTactics_AllyReliefGates: Kinyílnak-e a szövetséges kapui e lord segítségének. Csapatok küldése a szövetségeseknek kell hozzá.
-AICTactics_AllyReliefGates_true: A szövetséges zárt kapuja kinyílik a segítségnek.
-AICTactics_AllyReliefGates_false: A kapuk úgy maradnak, ahogy vannak.
-AICTactics_AllyReliefKeep: Hol áll e lord segítsége. Csapatok küldése a szövetségeseknek kell hozzá.
-AICTactics_AllyReliefKeep_true: A szövetséges lakótornyán, ahogy a játék segítsége.
-AICTactics_AllyReliefKeep_false: A lakótorony bejáratánál.
-AICTactics_AllyGoods: Megosztja-e ez a lord az árukat és az aranyat a szövetségesekkel.
-AICTactics_AllyGoods_true: Árut és aranyat cserél MI-szövetségesekkel, és aranyat küld a kérő emberi szövetségesnek.
-AICTactics_AllyGoods_false: Ahogy a játék.
-AICTactics_AllyGoldKeep: Arany, amit ez a lord megtart, mielőtt bármit odaad, kérésre is. Áruk küldése a szövetségeseknek kell hozzá.
-AICTactics_AllyRecruitGoldBuffer: Ha gyenge vagy veszélyben van, a szövetségesek aranyat adnak neki a toborzás aranyküszöbéig plusz ennyit. Áruk küldése a szövetségeseknek kell hozzá.
-AICTactics_AllyGoldSharePercent: Szabad aranyának hány százalékát teszi kérés nélkül egy ajándékhoz. 0 semmit. Áruk küldése a szövetségeseknek kell hozzá.
-AICTactics_AllyMonthlyGivePercent: 'Minden áru, az aranyat is beleértve, havonta odaadott százaléka. 100: nincs havi korlát. Áruk küldése a szövetségeseknek kell hozzá.'
+AICTactics_PatrolMode: Hogyan mozognak a támadó járőrcsoportok a célvár körül az áttörés előtt.
+AICTactics_PatrolMode_Vanilla: 'A játék működése: csak az első járőrcsoport indul el, a többi járőrbeállítás nem hat.'
+AICTactics_PatrolMode_Spread: Minden járőrcsoport egyenletesen eloszlik a vár körül, és egy irányban kerüli meg.
+AICTactics_PatrolMode_Routes: A csoportok mindkét irányban keringenek, végigsöprik a frontot, és kikerülik az elakadásokat.
+AICTactics_PatrolExtraGroups: Ennyivel több csoportra osztja a járőrcsapatokat új katonák nélkül. Csak addig válik le csoport, amíg mindegyik eléri a Minimális csoportméretet; az első mindig járőrözik.
+AICTactics_PatrolMinSize: Legkevesebb katona csoportonként extra járőr- vagy ostromvédelmi csoportok leválasztásakor.
+AICTactics_PatrolRadius: Milyen messze a célpont falain, tornyain és kapuházain kívül keringenek a járőrök.
+AICTactics_SiegeScreen: Hol áll az ostromvédelem, amíg az ostromgépek dolgoznak, a falroham előtt.
+AICTactics_SiegeScreen_Native: Az ostromvédelem együtt jár géptől gépig.
+AICTactics_SiegeScreen_EngineApproach: 'A csoportok külön ostromgépeket őriznek: közelharcosok előttük, távolságiak mellettük.'
+AICTactics_SiegeScreenForward: Hány mezővel az ostromgép előtt, a céllakótorony felé álljon a közelharci ostromvédelem. A távolsági csoportok a gépnél maradnak.
+AICTactics_SiegeScreenExtraGroups: Ennyivel több csoportra osztja az ostromvédelmet külön gépek őrzésére. Nem ad új katonát; minden csoport megtartja a Minimális csoportméretet.
+AICTactics_SiegeTowerCrew: Felszálljon-e az ostromvédelem az MI ostromtornyaira a falak felé. Megmászható tornyok kellenek az Improved Siegeengines modulban.
+AICTactics_SiegeTowerCrew_true: Az ostromvédelem felszáll a fal felé tartó ostromtornyokra.
+AICTactics_SiegeTowerCrew_false: A játék szokásos toronybeszállása.
+AICTactics_BuildingParts: Falrohamkor minden 6 + N célpontból 4 fal, 2 torony vagy kapuház és N épület. Üresen a UCP2-Legacy „Aktívabb MI-támadások” csúszkája dönt.
+AICTactics_LordHuntRetarget: Emberi játékos ellen áthelyezi az ostromot egy szövetséges várára, ha a lord ott elérhetetlenül bujkál. Bekapcsolva csak akkor számít áttörésnek, ha egy egység eléri a lordot; addig a falakat támadják.
+AICTactics_LordHuntRetarget_true: Áthelyezi az ostromot arra a szövetséges várra, ahol a lord elérhetetlenül bujkál.
+AICTactics_LordHuntRetarget_false: Soha nem támad szövetséges várat; a lord saját váránál marad.
+AICTactics_LordHuntSiege: Ha a lord egy szövetségesnél bujkál, miközben saját vára még áll, ez dönti el, melyik vár kapja az ostromgépeket.
+AICTactics_LordHuntSiege_HidingCastle: Az ostromgépek a szövetséges várához mennek, ahol a lord bujkál.
+AICTactics_LordHuntSiege_HomeCastle: Az ostromgépek a lord saját váránál maradnak.
+AICTactics_LordHuntShare: Ha az emberi lord lejött a lakótornyáról és elérhető, a támadó csapatok ekkora része (mérnökök, árkolók, létrások, alagútásók és géplegénység nélkül) ráront, akár áttörés előtt és az áttörés utáni rohamon felül is, míg a többiek támadnak. 0 felett a falakat addig támadják, amíg egy egység el nem éri.
+AICTactics_LordHuntSplitShare: Amíg a bujkáló lord saját vára még áll, a fősereg ekkora része tovább támadja a másik várat. A 0 nem választ le csapatot.
+AICTactics_LordHuntBreachBuildings: Aktív lordvadászatnál áttörés után is megőrzi az Épületrészt a főseregnél, ostromvédelemnél, előőrsnél és orgyilkosoknál. Kell hozzá a UCP2-Legacy „Aktívabb MI-támadások” opciója.
+AICTactics_LordHuntBreachBuildings_true: A fősereg, ostromvédelem, előőrs és orgyilkosok áttörés után is tartják az épületrészt.
+AICTactics_LordHuntBreachBuildings_false: Az áttörés utáni parancsok változatlanok maradnak.
+AICTactics_AllyRelief: Tétlen támadó csapatokat küld a támadás alatt álló szövetségesnek, illetve emberi szövetséges kérésére.
+AICTactics_AllyRelief_true: A tétlen támadó sereg egy részét küldi veszélyeztetett szövetségeseknek és emberi kérésre.
+AICTactics_AllyRelief_false: Minden támadó csapatot küld emberi kérésre, MI-szövetségesnek semmit.
+AICTactics_AllyArmySharePercent: A tétlen támadó sereg segítségként küldött része. A 0 kérésre sem küld senkit.
+AICTactics_AllyReliefMinMonths: Ennyi hónapig marad a kéretlen segítség, mielőtt a nyugodt szövetséges hazaküldené. A 0 egy nyugodt hónap után hazatér.
+AICTactics_AllyReliefMaxMonths: Ennyi hónap után a segítség harc közben is mindig hazatér.
+AICTactics_AllyReliefEnds: További események, amelyek korábban hazahívják a segítséget. Max. időnél, elvesztett szövetségesnél vagy út hiányában mindig visszatér.
+AICTactics_AllyReliefEnds_Threatened: Ellenséges sereg fenyegeti ennek az MI-nek a saját lakótornyát.
+AICTactics_AllyReliefEnds_WaveReady: Saját támadása indul, vagy elkészült a következő hullám.
+AICTactics_AllyReliefEnds_AllyCalm: Egy hónapig nincs ellenséges sereg a szövetséges lakótornya közelében, a minimum idő letelte után.
+AICTactics_AllyReliefTopUp: Csatlakozzanak-e az új újoncok a kint lévő segítséghez.
+AICTactics_AllyReliefTopUp_true: Az új újoncok a segédcsapat-arányig feltöltik a segítséget.
+AICTactics_AllyReliefTopUp_false: Csak az induló csoport megy; a későbbi újoncok otthon maradnak.
+AICTactics_AllyReliefPauseMonths: Ennyi hónapig nem segít újra kéretlenül egy segítség után. Emberi kérések ezt figyelmen kívül hagyják.
+AICTactics_AllyReliefGates: Kinyíljon-e a szövetséges zárt kapuháza, hogy a segédcsapat be- és kijuthasson.
+AICTactics_AllyReliefGates_true: A szövetséges zárt kapuháza megnyílik a be- és kilépő segítségnek.
+AICTactics_AllyReliefGates_false: A kapuházak a játék szokásos vezérlése alatt maradnak.
+AICTactics_AllyReliefKeep: A szövetséges lakótornyának tetején vagy a bejáratánál álljon-e a segítség.
+AICTactics_AllyReliefKeep_true: A segítség a szövetséges lakótornyának tetején áll.
+AICTactics_AllyReliefKeep_false: A segítség a földön, a lakótorony bejáratánál áll.
+AICTactics_AllyGoods: A szegényebb MI javakat és toborzási aranyat kér az erősebb szövetségestől; ember csak kérésre kap aranyat.
+AICTactics_AllyGoods_true: Az MI-k javakat és aranyat osztanak meg szövetségeseikkel, és teljesítik az emberi aranykéréseket.
+AICTactics_AllyGoods_false: 'Csak a játék kereskedelme: javak emberi szövetségesnek, nincs arany vagy MI-k közti adomány.'
+AICTactics_AllyGoldKeep: Ennyi aranyat tart meg magának ez az MI, mielőtt bárkinek adna, emberi kérésnél is.
+AICTactics_AllyRecruitGoldBuffer: Gyengén vagy támadás alatt a Toborzás aranyküszöbe plusz ennyi aranyig kér a szövetségesektől.
+AICTactics_AllyGoldSharePercent: 'Csak MI–MI között: kért áruadományhoz hozzáadja az Aranytartalék feletti arany ekkora részét (pl. 2000 felesleg 25%-a = 500). Ember csak kérésre kap aranyat.'
+AICTactics_AllyMonthlyGivePercent: A készlet ekkora részét adhatja oda ez az MI havonta az összes szövetségesnek együtt, árun és aranyonként. Havonta nullázódik; a 100 feloldja a korlátot.

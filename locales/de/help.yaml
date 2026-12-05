@@ -885,6 +885,11 @@ AttackTargetCommitment: Wie lange dieser Lord beim gewählten Gegner bleibt. Äl
 AttackTargetCommitment_Default: Wie im Spiel oder wie die Zielregel es vorgibt.
 AttackTargetCommitment_PerAttack: Behält einen Gegner für den ganzen Angriff.
 AttackTargetCommitment_UntilDefeated: Behält einen Gegner, bis dieser Spieler besiegt ist.
+KeepTarget: Wie lange dieser Lord beim gewählten Gegner bleibt.
+KeepTarget_SwitchDuringAttack: Das Spiel darf während des Angriffs einen anderen Gegner wählen.
+KeepTarget_PerAttack: Behält einen Gegner für den ganzen Angriff.
+KeepTarget_UntilDefeated: Behält einen Gegner, bis dieser Spieler besiegt ist.
+TargetChoice_Fallback: Das Ziel, solange niemand diesen Lord angegriffen hat.
 AttackActivation: Wann dieser Lord mit Angriffen beginnt.
 AttackActivation_Immediate: Greift an und überfällt wie im Spiel.
 AttackActivation_AfterProvocation: Keine Angriffe oder Überfälle, bis ein Spieler die Truppen dieses Lords verletzt; danach für den Rest der Partie.
@@ -920,60 +925,57 @@ ActualSiegeResourcePayment: Belagerungsgeräte kosten ihr Material und Gold, bev
 CoordinatedSiegeHarassment: Sammelt Belagerungsgeräte und schickt sie gemeinsam gegen erreichbare Ziele.
 SiegeHarassMinEngines: Bereite Belagerungsgeräte, bevor eine Störgruppe aufbricht. Braucht Koordinierter Beschuss.
 LargerSiegeForces: Baut mehr Belagerungsgeräte, solange freie Ingenieure da sind.
-SiegeForceMax: 'Höchstens so viele Belagerungsgeräte zugleich. 0: so viele, wie freie Ingenieure erlauben. Braucht Größere Belagerungstrupps.'
-AICTactics_PatrolOrders: Welche Patrouillengruppen sich einem Angriff anschließen.
-AICTactics_PatrolOrders_Native: 'Wie im Spiel: Nur die erste Patrouillengruppe greift mit an.'
-AICTactics_PatrolOrders_AllGroups: Jede Patrouillengruppe greift mit an.
-AICTactics_PatrolFormation: Wohin die Patrouillengruppen nach der ersten gehen. Braucht Alle Gruppen.
-AICTactics_PatrolFormation_Native: Jede Gruppe sucht ihren eigenen Weg, wie im Spiel.
-AICTactics_PatrolFormation_Wing: In einer Linie neben der ersten Gruppe.
-AICTactics_PatrolFormation_Mirror: Auf der anderen Seite des Ziel-Bergfrieds.
-AICTactics_PatrolFormation_Routes: Rund um und vor der Zielburg.
-AICTactics_PatrolSpacing: Felder zwischen Patrouillengruppen bei Flügel und Gespiegelt.
-AICTactics_PatrolExtraGroups: Zusätzliche Patrouillengruppen, die sich im Angriff abspalten. 0 behält die eigenen Gruppen des Lords.
-AICTactics_PatrolMinSize: Kleinste Gruppe, die eine Teilung übrig lassen darf. Gilt für zusätzliche Patrouillen- und Eskortgruppen.
-AICTactics_PatrolRadius: Abstand des Rings Getrennte Wege von der Zielburg. 12 ist der Patrouillenring des Spiels.
-AICTactics_SiegeScreen: Wo die Belagerungseskorte während einer Belagerung steht.
-AICTactics_SiegeScreen_Native: Die Belagerungseskorte sammelt sich wie im Spiel.
-AICTactics_SiegeScreen_EngineApproach: Die Belagerungseskorte steht vor den arbeitenden Belagerungsgeräten.
-AICTactics_SiegeScreenForward: Felder vor den Geräten, auf denen die Nahkampf-Eskorte steht. Braucht Vor den Belagerungsgeräten.
-AICTactics_SiegeScreenExtraGroups: Zusätzliche Eskortgruppen, je eine an einem eigenen Gerät. 0 behält die eigenen Gruppen des Lords. Braucht Vor den Belagerungsgeräten.
-AICTactics_SiegeTowerCrew: Ob Eskorttruppen in den Belagerungstürmen mitfahren.
-AICTactics_SiegeTowerCrew_true: Eskorttruppen besteigen die Belagerungstürme dieses Lords.
-AICTactics_SiegeTowerCrew_false: Wie im Spiel.
-AICTactics_LordHuntRetarget: Ob dieser Lord einem menschlichen Lord folgt, der sich in der Burg eines Verbündeten versteckt.
-AICTactics_LordHuntRetarget_true: Belagert die Burg, in der sich der Lord versteckt.
-AICTactics_LordHuntRetarget_false: 'Wie im Spiel: Greift die eigene Burg des Lords an.'
-AICTactics_LordHuntSiege: Welche Burg die volle Belagerung erhält, wenn sich die Armee teilt. Braucht Fliehenden Lord verfolgen.
-AICTactics_LordHuntSiege_HidingCastle: Die volle Belagerung geht an die Burg, in der sich der Lord versteckt.
-AICTactics_LordHuntSiege_HomeCastle: Die volle Belagerung geht an die eigene Burg des Lords.
-AICTactics_LordHuntSwitchPercent: Wechselt im Angriff die Burg nur, solange dieser Prozentsatz der Armee übrig ist. Braucht Fliehenden Lord verfolgen.
-AICTactics_LordHuntShare: 'Prozent der Armee, die den menschlichen Lord angeht, sobald der Weg zu ihm offen ist. 0: keine Jagd, wie im Spiel.'
-AICTactics_LordHuntSplitShare: Prozent der Armee, die zur Burg ohne volle Belagerung geht. Braucht Fliehenden Lord verfolgen.
-AICTactics_AllyRelief: Ob dieser Lord Verbündeten mit Truppen hilft.
-AICTactics_AllyRelief_true: Schickt einen Teil der ruhenden Angriffsarmee zu einem angegriffenen Verbündeten und wenn ein menschlicher Verbündeter bittet.
-AICTactics_AllyRelief_false: 'Wie im Spiel: Alle Angriffstruppen, wenn du bittest, nichts für KI-Verbündete.'
-AICTactics_AllyArmySharePercent: Prozent der ruhenden Angriffsarmee, die als Hilfe geht. 0 schickt keine, auch auf Bitte nicht. Braucht Truppenhilfe für Verbündete.
-AICTactics_AllyReliefMinMonths: 'Monate, die die Hilfe mindestens bleibt, sobald es beim Verbündeten ruhig ist. 0: heim nach einem ruhigen Monat. Braucht Truppenhilfe für Verbündete.'
-AICTactics_AllyReliefMaxMonths: 'Monate, nach denen die Hilfe spätestens heimkehrt. Braucht Truppenhilfe für Verbündete.'
-AICTactics_AllyReliefEnds: 'Ereignisse, die die Hilfe heimholen. Sie kehrt auch heim, wenn der Verbündete verloren oder sein Lord tot ist, wenn kein Weg bleibt und nach der Höchstdauer; ohne Haken nur dann. Braucht Truppenhilfe für Verbündete.'
-AICTactics_AllyReliefEnds_Threatened: 'Die eigene Heimat ist bedroht.'
-AICTactics_AllyReliefEnds_WaveReady: 'Der eigene Angriff beginnt oder seine nächste Welle ist bereit.'
-AICTactics_AllyReliefEnds_AllyCalm: 'Beim Verbündeten ist es seit einem Monat ruhig und die Mindestdauer ist erreicht.'
-AICTactics_AllyReliefTopUp: 'Ob neue Rekruten zur Hilfe stoßen. Braucht Truppenhilfe für Verbündete.'
-AICTactics_AllyReliefTopUp_true: 'Eintreffende Rekruten füllen die Hilfe bis zum Truppenanteil auf.'
-AICTactics_AllyReliefTopUp_false: 'Eine Gruppe, der Anteil beim Aufbruch; spätere Rekruten bleiben daheim.'
-AICTactics_AllyReliefPauseMonths: 'Monate nach einer Truppenhilfe, bevor dieser Lord wieder ungefragt hilft. Braucht Truppenhilfe für Verbündete.'
-AICTactics_AllyReliefGates: Ob sich die Tore des Verbündeten für die Hilfe öffnen. Braucht Truppenhilfe für Verbündete.
-AICTactics_AllyReliefGates_true: Das geschlossene Tor des Verbündeten öffnet sich für die Hilfe.
-AICTactics_AllyReliefGates_false: Tore bleiben, wie sie sind.
-AICTactics_AllyReliefKeep: Wo die Hilfe dieses Lords steht. Braucht Truppenhilfe für Verbündete.
-AICTactics_AllyReliefKeep_true: Auf dem Bergfried des Verbündeten, wie die Hilfe im Spiel.
-AICTactics_AllyReliefKeep_false: Am Eingang des Bergfrieds.
-AICTactics_AllyGoods: Ob dieser Lord Waren und Gold mit Verbündeten teilt.
-AICTactics_AllyGoods_true: Handelt Waren und Gold mit KI-Verbündeten und schickt Gold an einen menschlichen Verbündeten, der bittet.
-AICTactics_AllyGoods_false: Wie im Spiel.
-AICTactics_AllyGoldKeep: Gold, das dieser Lord behält, bevor er etwas abgibt, auch auf Bitte. Braucht Verbündete mit Waren versorgen.
-AICTactics_AllyRecruitGoldBuffer: Ist er schwach oder bedroht, geben Verbündete ihm Gold bis zu seiner Goldschwelle für Rekrutierung plus diesem Wert. Braucht Verbündete mit Waren versorgen.
-AICTactics_AllyGoldSharePercent: Prozent seines übrigen Goldes, das er ungefragt einem Geschenk beilegt. 0 legt nichts bei. Braucht Verbündete mit Waren versorgen.
-AICTactics_AllyMonthlyGivePercent: 'Prozent jeder Ware, Gold eingeschlossen, die er im Monat abgibt. 100: keine Monatsgrenze. Braucht Verbündete mit Waren versorgen.'
+AICTactics_PatrolMode: Wie sich die Angriffspatrouillen vor dem Durchbruch um die Zielburg bewegen.
+AICTactics_PatrolMode_Vanilla: 'Spielverhalten: Nur die erste Patrouillengruppe rückt aus; die übrigen Patrouillenfelder gelten nicht.'
+AICTactics_PatrolMode_Spread: Alle Patrouillengruppen verteilen sich gleichmäßig um die Burg und umkreisen sie in derselben Richtung.
+AICTactics_PatrolMode_Routes: Gruppen kreisen in beide Richtungen, fegen die Front ab und umgehen Engstellen.
+AICTactics_PatrolExtraGroups: Teilt die Patrouillentruppen ohne zusätzliche Einheiten in so viele weitere Gruppen auf. Eine Gruppe spaltet sich nur ab, solange jede mindestens die Mindestgruppengröße behält; die erste patrouilliert immer.
+AICTactics_PatrolMinSize: Mindestzahl an Truppen je Gruppe beim Aufteilen zusätzlicher Patrouillen- oder Belagerungsschutz-Gruppen.
+AICTactics_PatrolRadius: Wie weit außerhalb der gegnerischen Mauern, Türme und Torhäuser die Patrouillen kreisen.
+AICTactics_SiegeScreen: Wo der Belagerungsschutz steht, während Belagerungsgeräte vor dem Mauersturm arbeiten.
+AICTactics_SiegeScreen_Native: Der Belagerungsschutz zieht geschlossen von Gerät zu Gerät.
+AICTactics_SiegeScreen_EngineApproach: Gruppen schützen getrennte Belagerungsgeräte, Nahkämpfer davor und Fernkämpfer daneben.
+AICTactics_SiegeScreenForward: Felder vor jedem Belagerungsgerät Richtung Ziel-Bergfried, auf denen Nahkampf-Belagerungsschutz steht. Fernkämpfer bleiben am Gerät.
+AICTactics_SiegeScreenExtraGroups: Teilt den Belagerungsschutz während des Einsatzes in so viele weitere Gruppen für getrennte Geräte auf. Keine Truppen kommen hinzu; jede Gruppe behält mindestens die Mindestgruppengröße.
+AICTactics_SiegeTowerCrew: Ob Belagerungsschutz auf den Belagerungstürmen dieser KI zur Mauer mitfährt. Braucht begehbare Türme in Improved Siegeengines.
+AICTactics_SiegeTowerCrew_true: Belagerungsschutz steigt auf Belagerungstürme, die zur Mauer fahren.
+AICTactics_SiegeTowerCrew_false: Übliches Betreten von Belagerungstürmen.
+AICTactics_BuildingParts: Beim Mauersturm gehen von je 6 + N Zielen 4 auf Mauern, 2 auf Türme oder Torhäuser und N auf Gebäude. Leer nutzt den Regler „Aktivere KI-Angriffe“ von UCP2-Legacy.
+AICTactics_LordHuntRetarget: Gegen einen menschlichen Spieler verlegt dies die Belagerung zur Burg eines Verbündeten, wenn der Lord dort unerreichbar steckt. Solange aktiv, zählt der Durchbruch erst, wenn eine Einheit ihn erreicht; bis dahin bleiben die Mauern unter Angriff.
+AICTactics_LordHuntRetarget_true: Verlegt die Belagerung zur verbündeten Burg, in der der Lord unerreichbar steckt.
+AICTactics_LordHuntRetarget_false: Greift nie die Burg eines Verbündeten an; bleibt bei der eigenen Burg des Lords.
+AICTactics_LordHuntSiege: Versteckt sich der Lord bei einem Verbündeten, während seine eigene Burg noch steht, bestimmt dies, welche Burg die Belagerungsgeräte bekommt.
+AICTactics_LordHuntSiege_HidingCastle: Die Belagerungsgeräte ziehen zur verbündeten Burg mit dem versteckten Lord.
+AICTactics_LordHuntSiege_HomeCastle: Die Belagerungsgeräte bleiben vor der eigenen Burg des Lords.
+AICTactics_LordHuntShare: Ist ein menschlicher Lord vom Bergfried weg und erreichbar, stürmt dieser Anteil der Angriffstruppen (ohne Baumeister, Gräber, Leiterträger, Tunnelgräber und Gerätebesatzung) auf ihn los, auch vor dem Durchbruch und zusätzlich zum Sturm danach; die übrigen greifen weiter an. Über 0 bleiben die Mauern unter Angriff, bis eine Einheit ihn erreicht.
+AICTactics_LordHuntSplitShare: Solange die eigene Burg des versteckten Lords noch steht, greift dieser Anteil der Hauptarmee die andere Burg weiter an. 0 entsendet keinen Teiltrupp.
+AICTactics_LordHuntBreachBuildings: Bei aktiver Lordjagd gilt der Gebäudeanteil nach dem Durchbruch weiter für Hauptarmee, Belagerungsschutz, Vorhut und Assassinen. Braucht „Aktivere KI-Angriffe“ in UCP2-Legacy.
+AICTactics_LordHuntBreachBuildings_true: Hauptarmee, Belagerungsschutz, Vorhut und Assassinen behalten den Gebäudeanteil nach dem Durchbruch bei.
+AICTactics_LordHuntBreachBuildings_false: Befehle nach dem Durchbruch bleiben unverändert.
+AICTactics_AllyRelief: Schickt untätige Angriffstruppen an einen angegriffenen Verbündeten sowie auf Anfrage eines menschlichen Verbündeten.
+AICTactics_AllyRelief_true: Schickt einen Teil der untätigen Angriffsarmee zu bedrohten Verbündeten und auf menschliche Anfrage.
+AICTactics_AllyRelief_false: Schickt alle Angriffstruppen auf menschliche Anfrage, nichts an KI-Verbündete.
+AICTactics_AllyArmySharePercent: Anteil der untätigen Angriffsarmee für den Entsatz. 0 schickt niemanden, auch nicht auf Anfrage.
+AICTactics_AllyReliefMinMonths: Monate, die ungefragter Entsatz mindestens bleibt, bevor Ruhe beim Verbündeten ihn heimschickt. 0 kehrt nach einem ruhigen Monat zurück.
+AICTactics_AllyReliefMaxMonths: Monate, nach denen der Entsatz immer heimkehrt, auch während Kämpfen.
+AICTactics_AllyReliefEnds: Zusätzliche Ereignisse, die den Entsatz vorzeitig heimrufen. Nach Höchstdauer, Verlust des Verbündeten oder ohne Weg kehrt er immer heim.
+AICTactics_AllyReliefEnds_Threatened: Eine feindliche Armee bedroht den eigenen Bergfried dieser KI.
+AICTactics_AllyReliefEnds_WaveReady: Der eigene Angriff dieser KI startet oder die nächste Welle ist bereit.
+AICTactics_AllyReliefEnds_AllyCalm: Einen Monat lang keine feindliche Armee nahe dem Bergfried des Verbündeten, sobald die Mindestdauer erreicht ist.
+AICTactics_AllyReliefTopUp: Ob neue Rekruten zum laufenden Entsatz stoßen.
+AICTactics_AllyReliefTopUp_true: Neue Rekruten füllen den Entsatz bis zu seinem Armeeanteil auf.
+AICTactics_AllyReliefTopUp_false: Nur die Startgruppe rückt aus; spätere Rekruten bleiben daheim.
+AICTactics_AllyReliefPauseMonths: Monate nach einem Entsatz, bevor diese KI ungefragt erneut hilft. Menschliche Anfragen ignorieren dies.
+AICTactics_AllyReliefGates: Ob sich ein geschlossenes Torhaus des Verbündeten zum Ein- und Ausmarsch des Entsatzes öffnet.
+AICTactics_AllyReliefGates_true: Das geschlossene Torhaus des Verbündeten öffnet sich für ein- und ausrückenden Entsatz.
+AICTactics_AllyReliefGates_false: Torhäuser bleiben unter normaler Spielsteuerung.
+AICTactics_AllyReliefKeep: Ob der Entsatz oben auf dem Bergfried des Verbündeten oder an dessen Eingang steht.
+AICTactics_AllyReliefKeep_true: Der Entsatz steht oben auf dem Bergfried des Verbündeten.
+AICTactics_AllyReliefKeep_false: Der Entsatz steht am Boden vor dem Bergfried-Eingang.
+AICTactics_AllyGoods: Ärmere KIs bitten stärkere Verbündete um Waren und Rekrutierungsgold; Menschen erhalten Gold auf Anfrage.
+AICTactics_AllyGoods_true: KIs teilen Waren und Gold mit Verbündeten und beantworten menschliche Goldanfragen.
+AICTactics_AllyGoods_false: 'Nur normaler Spielhandel: Waren für menschliche Verbündete, kein Gold und keine KI-Gaben.'
+AICTactics_AllyGoldKeep: Gold, das diese KI für sich behält, bevor sie etwas abgibt, auch bei menschlichen Anfragen.
+AICTactics_AllyRecruitGoldBuffer: Wenn schwach oder angegriffen, bittet sie Verbündete um Gold bis zur Goldschwelle für Rekrutierung plus diesem Betrag.
+AICTactics_AllyGoldSharePercent: 'Nur KI zu KI: Legt diesen Anteil des Goldes über der Goldreserve einer erbetenen Warengabe bei (z. B. 25 % von 2000 = 500). Menschen erhalten Gold nur auf Anfrage.'
+AICTactics_AllyMonthlyGivePercent: Höchstanteil des Vorrats, den diese KI je Monat über alle Verbündeten abgibt, je Ware und Gold. Wird jeden Monat zurückgesetzt; 100 hebt das Limit auf.

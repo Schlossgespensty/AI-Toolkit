@@ -63,10 +63,9 @@ dig: dig
 hold: hold
 patrol: patrol
 Native: Native
-AllGroups: All groups
-Wing: Wing
-Mirror: Mirror
-Routes: Independent routes
+PatrolVanilla: One group
+PatrolSpread: Spread around the castle
+PatrolRoutes: Smart routes
 EngineApproach: Ahead of siege engines
 HidingCastle: Shelter castle
 HomeCastle: Home castle
@@ -82,8 +81,9 @@ PrimeTarget: Primary target
 AnyEnemy: Any enemy
 DuringAttack: During attack
 Default: Default
-PerAttack: For one attack
+PerAttack: For the whole attack
 UntilDefeated: Until defeated
+SwitchDuringAttack: May switch during the attack
 Immediate: Immediate
 AfterProvocation: After provocation
 Dynamic: Dynamic
@@ -95,7 +95,7 @@ LowestPopulation: Lowest population
 FewestTroops: Fewest troops
 LowestCombatPower: Weakest army
 Random: Random
-LastAggressor: Last aggressor
+LastAggressor: Last attacker
 Food: Food
 Industry: Industry
 HighValue: High value

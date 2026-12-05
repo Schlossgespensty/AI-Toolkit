@@ -230,9 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: نقش آغازین شمشیرزن عر�
 AIVTroops_Movement_ArabianSwordsman: حرکت شمشیرزن عرب
 AIVTroops_InitialRole_FireThrower: نقش آغازین آتش‌انداز
 AIVTroops_Movement_FireThrower: حرکت آتش‌انداز
-AICTactics_PatrolOrders: فرمان گروه‌های گشت
-AICTactics_PatrolFormation: آرایش گشت
-AICTactics_PatrolSpacing: فاصلهٔ گروه‌های گشت
+AICTactics_PatrolMode: حالت گشت
 BuildingRepairInterval: فاصلهٔ تعمیر ساختمان (ثانیه)
 BuildingRepairMinimumGold: حداقل طلا برای تعمیر ساختمان
 RecruitPolicy: قاعدهٔ سربازگیری
@@ -253,41 +251,41 @@ ActualSiegeResourcePayment: پرداخت هزینهٔ منابع ادوات مح
 CoordinatedSiegeHarassment: آتش ایذایی هماهنگ محاصره
 SiegeHarassMinEngines: حداقل ادوات برای آتش ایذایی
 LargerSiegeForces: نیروهای محاصرهٔ بزرگ‌تر
-SiegeForceMax: حداکثر ادوات محاصره در حمله
 AICTactics_SiegeTowerCrew: خدمهٔ برج محاصره
-AICTactics_PatrolExtraGroups: گروه‌های گشت تهاجمی اضافی
-AICTactics_PatrolMinSize: حداقل نفرات گشت
-AICTactics_PatrolRadius: شعاع گشت (خانه)
-AICTactics_SiegeScreen: دستورهای اسکورت محاصره
-AICTactics_SiegeScreenForward: فاصلهٔ پیشروی اسکورت محاصره (خانه)
-AICTactics_SiegeScreenExtraGroups: گروه‌های اسکورت محاصرهٔ اضافی
+AICTactics_BuildingParts: سهم ساختمان‌ها
+AICTactics_PatrolExtraGroups: گروه‌های گشت اضافه
+AICTactics_PatrolMinSize: حداقل اندازهٔ گروه
+AICTactics_PatrolRadius: فاصلهٔ حلقه (کاشی)
+AICTactics_SiegeScreen: اسکورت دفاع محاصره
+AICTactics_SiegeScreenForward: پیش‌روی دفاع محاصره (کاشی)
+AICTactics_SiegeScreenExtraGroups: گروه‌های اضافهٔ دفاع محاصره
 AttackPreparation: آماده‌سازی حمله
 AttackTargetPolicy: قاعدهٔ انتخاب هدف حمله
 AttackTargetCommitment: حفظ هدف حمله
 AttackActivation: زمان آغاز حمله
 ProvocationRules: آستانه‌های تحریک
-AICTactics_LordHuntRetarget: تعقیب لرد فراری
-AICTactics_LordHuntSiege: هدف محاصره هنگام تعقیب
-AICTactics_LordHuntSwitchPercent: آستانهٔ تغییر هدف در تعقیب (٪)
-AICTactics_LordHuntShare: سهم نیروهای اعزامی به تعقیب لرد (٪)
-AICTactics_LordHuntSplitShare: سهم دستهٔ تعقیب (٪)
-AICTactics_AllyRelief: فرستادن نیرو برای کمک به متحدان
-AICTactics_AllyGoods: تأمین کالا برای متحدان
-AICTactics_AllyGoldKeep: ذخیرهٔ طلا هنگام کمک به متحدان
-AICTactics_AllyRecruitGoldBuffer: طلای اضافی درخواستی برای سربازگیری
-AICTactics_AllyGoldSharePercent: سهم متحدان از طلای مازاد (٪)
-AICTactics_AllyMonthlyGivePercent: بودجهٔ ماهانهٔ کمک (٪)
-AICTactics_AllyArmySharePercent: سهم ارتش برای پشتیبانی از متحدان (٪)
-AICTactics_AllyReliefGates: باز کردن دروازه‌های متحدان برای نیروهای کمکی
-AICTactics_AllyReliefKeep: استقرار نیروهای کمکی روی دژهای متحدان
-AICTactics_AllyReliefMinMonths: حداقل مدت استقرار نیروهای کمکی (ماه)
-AICTactics_AllyReliefMaxMonths: 'حداکثر مدت استقرار نیروهای کمکی (ماه)'
-AICTactics_AllyReliefEnds: 'نیروهای کمکی بازمی‌گردند وقتی'
-AICTactics_AllyReliefEnds_Threatened: 'خانهٔ خودش در خطر است'
-AICTactics_AllyReliefEnds_WaveReady: 'حملهٔ خودش یا موج بعدی آماده است'
-AICTactics_AllyReliefEnds_AllyCalm: 'متحد آرام است'
-AICTactics_AllyReliefTopUp: 'تکمیل نیروهای کمکی با سربازان تازه'
-AICTactics_AllyReliefPauseMonths: 'مکث پس از کمک (ماه)'
+AICTactics_LordHuntRetarget: دنبال کردن لرد پنهان
+AICTactics_LordHuntSiege: هدف محاصره هنگام تقسیم
+AICTactics_LordHuntShare: سهم شکار لرد (%)
+AICTactics_LordHuntSplitShare: سهم تقسیم (%)
+AICTactics_LordHuntBreachBuildings: سهم ساختمان پس از رخنه
+AICTactics_AllyRelief: کمک نیرو به متحد
+AICTactics_AllyGoods: کالا و طلای متحدان
+AICTactics_AllyGoldKeep: ذخیرهٔ طلا
+AICTactics_AllyRecruitGoldBuffer: حاشیهٔ طلای سربازگیری
+AICTactics_AllyGoldSharePercent: طلای مازاد (%)
+AICTactics_AllyMonthlyGivePercent: سقف بخشش ماهانه (%)
+AICTactics_AllyArmySharePercent: سهم ارتش کمکی (%)
+AICTactics_AllyReliefGates: گشودن دروازه‌های متحد
+AICTactics_AllyReliefKeep: استقرار روی دژ متحد
+AICTactics_AllyReliefMinMonths: حداقل ماندن کمک (ماه)
+AICTactics_AllyReliefMaxMonths: حداکثر ماندن کمک (ماه)
+AICTactics_AllyReliefEnds: بازگشت کمک هنگام
+AICTactics_AllyReliefEnds_Threatened: تهدید قلعهٔ خودی
+AICTactics_AllyReliefEnds_WaveReady: آمادگی حملهٔ خودی
+AICTactics_AllyReliefEnds_AllyCalm: آرامش متحد
+AICTactics_AllyReliefTopUp: تکمیل نیروهای کمکی
+AICTactics_AllyReliefPauseMonths: وقفه پس از کمک (ماه)
 Tunneler: تونل‌کن
 ProvocationRules_ThreatPower: قدرت تهدید
 ProvocationRules_CombatTicks: مدت نبرد (تیک)
@@ -296,6 +294,8 @@ ProvocationRules_WindowTicks: بازهٔ زمانی (تیک)
 AttackTargetPolicy_Choice: حریف
 AttackTargetPolicy_UntilDefeated: تا شکست هدف
 AttackTargetPolicy_Provocation: آستانه‌های تحریک
+KeepTarget: نگه‌داشتن هدف
+TargetChoice_Fallback: اگر کسی حمله نکرده
 RaidFocus_Food: غذا (%)
 RaidFocus_Industry: صنعت (%)
 RaidFocus_HighValue: ساختمان‌های ارزشمند (%)

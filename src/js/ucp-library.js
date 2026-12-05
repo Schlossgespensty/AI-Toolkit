@@ -87,7 +87,17 @@
     if (!saved || normalized(saved.gameRoot) !== normalized(state.gameRoot)) return null;
     const candidates = state.library?.ais.filter(ai => normalized(ai.rootPath) === normalized(saved.aiRoot)) || [];
     // Vanilla lords share one aiv folder, so the path alone is not an identity.
-    if (saved.aiKey) return candidates.find(ai => ai.key === saved.aiKey) || null;
+    if (saved.aiKey) {
+      const exact = candidates.find(ai => ai.key === saved.aiKey);
+      if (exact) return exact;
+      // A plugin update moves its AIs into a new version folder. The plugin id and
+      // the AI's folder id (the key's first two parts) stay the same.
+      const parts = saved.aiKey.split(':');
+      if (parts.length < 3) return null;
+      const identity = `${parts[0]}:${parts[1]}:`;
+      const moved = state.library?.ais.filter(ai => ai.key.startsWith(identity)) || [];
+      return moved.length === 1 ? moved[0] : null;
+    }
     if (candidates.length === 1) return candidates[0];
     // Recover older sessions by their castle name; never pick an arbitrary lord.
     const matching = candidates.filter(ai => ai.castles?.some(castle =>

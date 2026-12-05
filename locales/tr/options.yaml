@@ -63,10 +63,9 @@ dig: Kaz
 hold: Mevziyi koru
 patrol: Devriye gez
 Native: Orijinal
-AllGroups: Tüm gruplar
-Wing: Kanat
-Mirror: Ayna
-Routes: Ayrı rotalar
+PatrolVanilla: Tek grup
+PatrolSpread: Kale çevresine yayıl
+PatrolRoutes: Akıllı rotalar
 EngineApproach: Kuşatma araçlarının önü
 HidingCastle: Sığınılan kale
 HomeCastle: Kendi kalesi
@@ -84,6 +83,7 @@ DuringAttack: Saldırı sırasında
 Default: Varsayılan
 PerAttack: Bir saldırı boyunca
 UntilDefeated: Yenilene kadar
+SwitchDuringAttack: Saldırı sırasında değişebilir
 Immediate: Hemen
 AfterProvocation: Kışkırtmadan sonra
 Dynamic: Dinamik

@@ -297,8 +297,12 @@ function createField(key, value, parent) {
   div.appendChild(label);
 
   let input;
+  const target = key === "TargetChoice" && pluginSwitches.toggleTactics ? targetState(parent) : null;
 
-if (Object.hasOwn(optionalCharacterFields, key)) {
+if (target) {
+  input = createTargetInput(parent, target);
+}
+else if (Object.hasOwn(optionalCharacterFields, key)) {
   input = createOptionalCharacterInput(key, value, parent);
 }
 else if (key.startsWith("AIVTroops_") && fieldPools[key]) {
@@ -324,6 +328,12 @@ else if (typeof value === "number") {
   input.inputMode = isDecimal ? 'decimal' : 'numeric';
 
   input.value = value;
+  const limit = groupCountLimits[key];
+  if (limit !== undefined) {
+    input.dataset.groupCount = key;
+    input.title = `0–${limit}`;
+    markInvalid(input, !integerInRange(value, 0, limit));
+  }
 
   input.oninput = () => {
 
@@ -362,14 +372,17 @@ if (val !== input.value) {
   };
 
   input.onblur = () => {
-  const num = isDecimal ? parseFloat(input.value) : parseInt(input.value);
+  let num = isDecimal ? parseFloat(input.value) : parseInt(input.value);
   if (isNaN(num)) {
     input.value = parent[key];
     return;
   }
+  // Leaving a field without a change recalculates nothing; an edit of a
+  // group count lands within its limits.
+  if (num !== parent[key] && limit !== undefined) num = Math.min(Math.max(num, 0), limit);
   input.value = num;
-  // Leaving a field without a change recalculates nothing.
   if (num === parent[key]) return;
+  markInvalid(input, false);
   parent[key] = num;
   updateHeaderInfo();
 };
@@ -402,7 +415,7 @@ if (val !== input.value) {
 
   div.appendChild(input);
 
-  appendCharacterHelp(div, key);
+  appendCharacterHelp(div, key, target ? { values: tacticsTargets, meanings: "AttackTargetPolicy" } : undefined);
   if (input.subvalues) div.appendChild(input.subvalues);
   return div;
 }
@@ -424,7 +437,7 @@ function appendCharacterHelp(container, key, spec = optionalCharacterFields[key]
     if (meanings.length) messages.push(meanings.join("<br>"));
     const field = Object.hasOwn(optionalCharacterFields, key) && optionalCharacterFields[key];
     if (field && field.absent === undefined) {
-      messages.push(trCharacter(field.moduleSetting || !isAicTacticsField(key) ? "character:optional_override" : "character:optional_vanilla"));
+      messages.push(trCharacter(field.launcher || field.moduleSetting || !isAicTacticsField(key) ? "character:optional_override" : "character:optional_vanilla"));
     }
     showHelp(messages.join("<br><br>") || trCharacter("character:no_description_yet"));
   };
@@ -575,6 +588,7 @@ function buildForm(obj, container) {
     if (!pluginSwitches.toggleRun && path.includes("RunningUnits")) return;
     if (!pluginSwitches.toggleTroops && path.includes("AIVTroops_")) return;
     if (!pluginSwitches.toggleTactics && path.startsWith("aic.") && isAicTacticsField(key)) return;
+    if (path === "aic.AttUnitPatrolGroupsCount") return;
 
     const topic = tacticsTopic({ key, path });
     const sectionName = topic ? "AIC Tactics" : Object.keys(activeSections || {}).find(s =>
@@ -948,6 +962,7 @@ function loadFromContent(content, path, options = {}) {
   followCastlePopulation = true;
   replaceActiveDocument();
   data = JSON.parse(content);
+  upgradeAicFields(data.aic);
   hasCharacterDocument = true;
   rejectedDrafts.clear();
   pluginSwitches = { ...pluginSwitches, toggleTroops: loadPluginPreference("troop", path),
@@ -1124,7 +1139,10 @@ function findUnknownKeys(activeTemplate, data, path = "") {
   return unknown;
 }
 
-const targetChoices = ["Inherit", "LowestPopulation", "FewestTroops", "LowestCombatPower", "Random", "LastAggressor"];
+const targetChoices = ["Inherit", "FewestTroops", "LowestCombatPower", "LowestPopulation", "LastAggressor", "Random"];
+const tacticsTargets = targetChoices.slice(1);
+// The game's group capacities.
+const groupCountLimits = { AttUnitBackupGroupsCount: 3, AttUnitSiegeDefGroupsCount: 2, AttMainGroupsCount: 8 };
 const raidFocusCategories = ["Food", "Industry", "HighValue"];
 const provocationDefaults = { ThreatPower: 100, CombatTicks: 200, LossPower: 100, WindowTicks: 800 };
 const integerInRange = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
@@ -1177,6 +1195,43 @@ const recruitWeighted = aic => aic.RecruitPolicy === "WeightedRoles"
 const attackTargetChoice = aic => isRecord(aic.AttackTargetPolicy) ? aic.AttackTargetPolicy.Choice : aic.AttackTargetPolicy ?? "Inherit";
 const commitmentInTargetPolicy = aic => attackTargetChoice(aic) === "InheritPerAttack"
   || isRecord(aic.AttackTargetPolicy) && aic.AttackTargetPolicy.UntilDefeated === true;
+const targetCommitments = ["Default", "PerAttack", "UntilDefeated"];
+
+// TargetChoice, AttackTargetPolicy and AttackTargetCommitment as one target
+// and how long it is kept (AIC Tactics config/targets.lua): `keep` is
+// SwitchDuringAttack, PerAttack or UntilDefeated. Null when the fields hold a
+// value or combination that only their own rows can show.
+function targetState(aic) {
+  const policy = aic.AttackTargetPolicy ?? "Inherit";
+  const commitment = aic.AttackTargetCommitment ?? "Default";
+  const record = isRecord(policy) ? withoutNulls(policy) : null;
+  if (record) {
+    const { Provocation, ...rest } = record;
+    if (!validTargetPolicy(rest) || Provocation != null && !(isRecord(Provocation) && subvalueShapeKnown(policyProvocation, Provocation))) return null;
+  } else if (!validTargetPolicy(policy)) return null;
+  if (!targetCommitments.includes(commitment)) return null;
+  const choice = record ? record.Choice : policy === "InheritPerAttack" ? "Inherit" : policy;
+  const embedded = record?.UntilDefeated === true ? "UntilDefeated" : policy === "InheritPerAttack" ? "PerAttack" : null;
+  if (embedded && commitment !== "Default") return null;
+  const keep = embedded ?? (commitment !== "Default" ? commitment : choice === "Inherit" ? "SwitchDuringAttack" : "PerAttack");
+  return { target: choice === "Inherit" ? aic.TargetChoice : choice, keep };
+}
+
+// Writes a target and keep as targetState reads them, with the duration in
+// AttackTargetPolicy. A Provocation record stays while the target is
+// LastAggressor.
+function writeTargetPolicy(aic, target, keep) {
+  const choice = tacticsTargets.includes(target) ? target : "Inherit";
+  const provocation = choice === "LastAggressor" && isRecord(aic.AttackTargetPolicy) ? aic.AttackTargetPolicy.Provocation : null;
+  if (choice === "Inherit") aic.TargetChoice = target;
+  const policy = keep === "UntilDefeated" || provocation != null
+    ? { Choice: choice, ...(keep === "UntilDefeated" && { UntilDefeated: true }), ...(provocation != null && { Provocation: provocation }) }
+    : choice !== "Inherit" ? choice : keep === "PerAttack" ? "InheritPerAttack" : undefined;
+  if (policy === undefined) delete aic.AttackTargetPolicy;
+  else aic.AttackTargetPolicy = policy;
+  if (aic.AttackTargetCommitment != null && aic.AttackTargetCommitment !== "Default") delete aic.AttackTargetCommitment;
+}
+
 const provocationRulesUsed = aic => aic.AttackActivation === "AfterProvocation" || attackTargetChoice(aic) === "LastAggressor"
   || recruitWeighted(aic) && Array.isArray(aic.RecruitConditions)
     && aic.RecruitConditions.some(row => typeof row?.When?.HomeUnderThreat === "boolean");
@@ -1192,23 +1247,37 @@ function validRaidFocus(value) {
 // Optional fields are displayed beside a stock field and stay out of the
 // templates so that an absent override stays absent in new and loaded AIs.
 // `vanilla` marks the game's value; `moduleSetting` fields fall back to the
-// installed module's setting when absent, the others to the game's behaviour.
+// installed module's setting when absent, `launcher` fields to the module's
+// launcher option, the others to the game's behaviour.
 // Object and list values are edited through `parts` (a record) and `item`
 // (a list of records); a part with `optional` is added from the "+" menu.
 // With `list`, the `parts` are checkboxes and the value lists the ticked keys.
-// `absent` is what the reader takes for a missing key: the field shows it, and
-// entering it or nothing removes the key.
+// `absent` is what the reader takes for a missing key: the field shows it, marked
+// as the default, and entering it or nothing removes the key.
 // `shownWhen(record)` tells whether the reader uses the field in the record
 // holding it. An unused field is shown only while the file holds a value, and
 // a change that turns it off removes its value.
 // `topic` marks an AIC Tactics field with behaviour of its own: it is shown in
 // the AIC Tactics section under that topic. AIC Tactics fields without one
 // change how their stock field is read and stay beside it.
+// `folded` fields are shown through the Target row while targetState reads
+// them.
 const tacticsTopics = ["Recruitment", "Raids", "Attacks", "Sieges", "Patrols", "LordHunt", "Allies"];
 const provocationParts = optional => Object.entries(provocationDefaults).map(([key, initial]) => ({
   key, name: `ProvocationRules_${key}`, min: key === "WindowTicks" ? 32 : 1, max: key.endsWith("Power") ? 100000 : 9600, initial, optional
 }));
-const tacticsSetting = { moduleSetting: true };
+const policyProvocation = { key: "Provocation", name: "AttackTargetPolicy_Provocation", initial: {}, optional: true,
+  shownWhen: policy => policy.Choice === "LastAggressor",
+  hint: "character:uses_provocation_rules", parts: provocationParts(true) };
+// A missing value of these fields takes the launcher's option. AIC Tactics
+// options hidden in the launcher keep their default, given as `absent`.
+const launcherSetting = { launcher: true };
+const unlessOff = (key, off) => ({ shownWhen: aic => aic[key] !== off });
+const patrolGroups = unlessOff("AICTactics_PatrolMode", "Vanilla");
+const siegeScreen = unlessOff("AICTactics_SiegeScreen", "Native");
+const lordHunt = unlessOff("AICTactics_LordHuntRetarget", false);
+const allyRelief = unlessOff("AICTactics_AllyRelief", false);
+const allyGoods = unlessOff("AICTactics_AllyGoods", false);
 const reliefEnds = ["Threatened", "WaveReady", "AllyCalm"];
 const weightedRoles = { shownWhen: recruitWeighted };
 const raidRule = { shownWhen: aic => raidPolicy(aic) !== "Native" };
@@ -1247,36 +1316,36 @@ const optionalCharacterFields = {
   },
   RaidRiskTolerance: { topic: "Raids", after: "RaidUnitsBase", values: ["Low", "Medium", "High"], absent: "Medium", ...raidRule },
   RaidEnemyScope: { topic: "Raids", after: "RaidUnitsBase", values: ["PrimeTarget", "AnyEnemy"], absent: "PrimeTarget", ...raidRule },
-  SafeSiegePlacement: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
-  ActualSiegeResourcePayment: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
-  CoordinatedSiegeHarassment: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
-  SiegeHarassMinEngines: { topic: "Sieges", after: "SiegeEngine8", min: 0, max: 20, vanilla: 3, ...tacticsSetting },
-  LargerSiegeForces: { after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
-  SiegeForceMax: { after: "SiegeEngine8", min: 0, max: 64, vanilla: 0, ...tacticsSetting },
-  AICTactics_SiegeTowerCrew: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_PatrolOrders: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", values: ["Native", "AllGroups"], vanilla: "Native", ...tacticsSetting },
-  AICTactics_PatrolFormation: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", values: ["Native", "Wing", "Mirror", "Routes"], vanilla: "Native", ...tacticsSetting },
-  AICTactics_PatrolSpacing: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 4, max: 40, vanilla: 12, ...tacticsSetting },
-  AICTactics_PatrolExtraGroups: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 0, max: 6, vanilla: 0, ...tacticsSetting },
-  AICTactics_PatrolMinSize: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 1, max: 50, vanilla: 4, ...tacticsSetting },
-  AICTactics_PatrolRadius: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 4, max: 100, vanilla: 12, ...tacticsSetting },
-  AICTactics_SiegeScreen: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", values: ["Native", "EngineApproach"], vanilla: "Native", ...tacticsSetting },
-  AICTactics_SiegeScreenForward: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", min: 0, max: 10, vanilla: 4, ...tacticsSetting },
-  AICTactics_SiegeScreenExtraGroups: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", min: 0, max: 6, vanilla: 0, ...tacticsSetting },
+  // Missing, it follows the advanced siege fields; false rejects them.
+  SafeSiegePlacement: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, moduleSetting: true },
+  ActualSiegeResourcePayment: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, absent: false },
+  CoordinatedSiegeHarassment: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, absent: false },
+  SiegeHarassMinEngines: { topic: "Sieges", after: "SiegeEngine8", min: 0, max: 20, absent: 3 },
+  LargerSiegeForces: { after: "SiegeEngine8", values: [true, false], vanilla: false, absent: false },
+  AICTactics_SiegeTowerCrew: { topic: "Sieges", after: "SiegeEngine8", values: [true, false], vanilla: false, ...launcherSetting },
+  AICTactics_BuildingParts: { topic: "Sieges", after: "SiegeEngine8", min: 0, max: 100, ...launcherSetting },
+  AICTactics_PatrolMode: {
+    topic: "Patrols", after: "AttUnitPatrolGroupsCount", values: ["Vanilla", "Spread", "Routes"],
+    labels: ["PatrolVanilla", "PatrolSpread", "PatrolRoutes"], vanilla: "Vanilla", ...launcherSetting
+  },
+  AICTactics_PatrolExtraGroups: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 0, max: 6, absent: 0, ...patrolGroups },
+  AICTactics_PatrolMinSize: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 1, max: 50, absent: 4, ...patrolGroups },
+  AICTactics_PatrolRadius: { topic: "Patrols", after: "AttUnitPatrolGroupsCount", min: 4, max: 100, vanilla: 12, absent: 12, ...patrolGroups },
+  AICTactics_SiegeScreen: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", values: ["Native", "EngineApproach"], vanilla: "Native", ...launcherSetting },
+  AICTactics_SiegeScreenForward: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", min: 0, max: 10, absent: 4, ...siegeScreen },
+  AICTactics_SiegeScreenExtraGroups: { topic: "Sieges", after: "AttUnitSiegeDefGroupsCount", min: 0, max: 6, absent: 0, ...siegeScreen },
   AttackPreparation: { topic: "Attacks", after: "AttMainGroupsCount", values: ["Native", "DuringAttack"], vanilla: "Native" },
   AttackTargetPolicy: {
-    after: "TargetChoice", values: ["Inherit", "InheritPerAttack", ...targetChoices.slice(1)], vanilla: "Inherit",
+    after: "TargetChoice", values: ["Inherit", "InheritPerAttack", ...tacticsTargets], vanilla: "Inherit", folded: true,
     validate: validTargetPolicy, record: "character:combined_rule", initial: { Choice: "Inherit" },
     parts: [
       { key: "Choice", name: "AttackTargetPolicy_Choice", values: targetChoices, meanings: "AttackTargetPolicy" },
       { key: "UntilDefeated", name: "AttackTargetPolicy_UntilDefeated", bool: true, initial: true, optional: true },
-      { key: "Provocation", name: "AttackTargetPolicy_Provocation", initial: {}, optional: true,
-        shownWhen: policy => policy.Choice === "LastAggressor",
-        hint: "character:uses_provocation_rules", parts: provocationParts(true) }
+      policyProvocation
     ]
   },
   AttackTargetCommitment: {
-    after: "TargetChoice", values: ["Default", "PerAttack", "UntilDefeated"], vanilla: "Default",
+    after: "TargetChoice", values: targetCommitments, vanilla: "Default", folded: true,
     shownWhen: aic => !commitmentInTargetPolicy(aic)
   },
   AttackActivation: { topic: "Attacks", after: "TargetChoice", values: ["Immediate", "AfterProvocation"], vanilla: "Immediate" },
@@ -1285,30 +1354,30 @@ const optionalCharacterFields = {
     initial: provocationDefaults, parts: provocationParts(false),
     shownWhen: aic => provocationRulesUsed(aic) && !(isRecord(aic.AttackTargetPolicy) && aic.AttackTargetPolicy.Provocation != null)
   },
-  AICTactics_LordHuntRetarget: { topic: "LordHunt", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_LordHuntSiege: { topic: "LordHunt", after: "TargetChoice", values: ["HidingCastle", "HomeCastle"], vanilla: "HidingCastle", ...tacticsSetting },
-  AICTactics_LordHuntSwitchPercent: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, vanilla: 80, ...tacticsSetting },
-  AICTactics_LordHuntShare: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, vanilla: 0, ...tacticsSetting },
-  AICTactics_LordHuntSplitShare: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, vanilla: 50, ...tacticsSetting },
-  AICTactics_AllyRelief: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_AllyGoods: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_AllyGoldKeep: { topic: "Allies", after: "TargetChoice", min: 0, max: 100000, vanilla: 1000, ...tacticsSetting },
-  AICTactics_AllyRecruitGoldBuffer: { topic: "Allies", after: "TargetChoice", min: 0, max: 5000, vanilla: 300, ...tacticsSetting },
-  AICTactics_AllyGoldSharePercent: { topic: "Allies", after: "TargetChoice", min: 0, max: 100, vanilla: 25, ...tacticsSetting },
-  AICTactics_AllyMonthlyGivePercent: { topic: "Allies", after: "TargetChoice", min: 0, max: 100, vanilla: 30, ...tacticsSetting },
-  AICTactics_AllyArmySharePercent: { topic: "Allies", after: "TargetChoice", min: 0, max: 100, vanilla: 75, ...tacticsSetting },
-  AICTactics_AllyReliefGates: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_AllyReliefKeep: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...tacticsSetting },
-  AICTactics_AllyReliefMinMonths: { topic: "Allies", after: "TargetChoice", min: 0, max: 12, vanilla: 0, ...tacticsSetting },
-  AICTactics_AllyReliefMaxMonths: { topic: "Allies", after: "TargetChoice", min: 1, max: 12, vanilla: 12, ...tacticsSetting },
+  AICTactics_LordHuntRetarget: { topic: "LordHunt", after: "TargetChoice", values: [true, false], vanilla: false, ...launcherSetting },
+  AICTactics_LordHuntSiege: { topic: "LordHunt", after: "TargetChoice", values: ["HidingCastle", "HomeCastle"], absent: "HidingCastle", ...lordHunt },
+  AICTactics_LordHuntShare: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, vanilla: 0, absent: 0 },
+  AICTactics_LordHuntSplitShare: { topic: "LordHunt", after: "TargetChoice", min: 0, max: 100, absent: 50, ...lordHunt },
+  AICTactics_LordHuntBreachBuildings: { topic: "LordHunt", after: "TargetChoice", values: [true, false], absent: false },
+  AICTactics_AllyRelief: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...launcherSetting },
+  AICTactics_AllyGoods: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, ...launcherSetting },
+  AICTactics_AllyGoldKeep: { topic: "Allies", after: "TargetChoice", min: 0, max: 100000, absent: 1000, ...allyGoods },
+  AICTactics_AllyRecruitGoldBuffer: { topic: "Allies", after: "TargetChoice", min: 0, max: 100000, absent: 300, ...allyGoods },
+  AICTactics_AllyGoldSharePercent: { topic: "Allies", after: "TargetChoice", min: 0, max: 100, absent: 25, ...allyGoods },
+  AICTactics_AllyMonthlyGivePercent: { topic: "Allies", after: "TargetChoice", min: 0, max: 100, absent: 30, ...allyGoods },
+  AICTactics_AllyArmySharePercent: { topic: "Allies", after: "TargetChoice", min: 0, max: 100, absent: 75, ...allyRelief },
+  AICTactics_AllyReliefGates: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: false, absent: false, ...allyRelief },
+  AICTactics_AllyReliefKeep: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: true, absent: false, ...allyRelief },
+  AICTactics_AllyReliefMinMonths: { topic: "Allies", after: "TargetChoice", min: 0, max: 120, absent: 0, ...allyRelief },
+  AICTactics_AllyReliefMaxMonths: { topic: "Allies", after: "TargetChoice", min: 1, max: 120, absent: 12, ...allyRelief },
   AICTactics_AllyReliefEnds: {
-    topic: "Allies", after: "TargetChoice", record: "character:custom", initial: reliefEnds, list: true, ...tacticsSetting,
+    topic: "Allies", after: "TargetChoice", record: "character:custom", initial: reliefEnds, list: true, moduleSetting: true, ...allyRelief,
     validate: value => isEmptyTable(value)
       || Array.isArray(value) && new Set(value).size === value.length && value.every(item => reliefEnds.includes(item)),
     parts: reliefEnds.map(key => ({ key, name: `AICTactics_AllyReliefEnds_${key}`, bool: true }))
   },
-  AICTactics_AllyReliefTopUp: { topic: "Allies", after: "TargetChoice", values: [true, false], vanilla: true, ...tacticsSetting },
-  AICTactics_AllyReliefPauseMonths: { topic: "Allies", after: "TargetChoice", min: 0, max: 12, vanilla: 3, ...tacticsSetting },
+  AICTactics_AllyReliefTopUp: { topic: "Allies", after: "TargetChoice", values: [true, false], absent: true, ...allyRelief },
+  AICTactics_AllyReliefPauseMonths: { topic: "Allies", after: "TargetChoice", min: 0, max: 120, absent: 3, ...allyRelief },
   AIOxTethers_DisableInitialOxTether: { after: "TargetChoice", values: [0, 1], labels: ["False", "True"] },
   AIOxTethers_Logic: { after: "TargetChoice", values: [0, 1], labels: ["Native", "Dynamic"] },
   AIOxTethers_MaxOxTethers: { after: "TargetChoice", min: 0, max: Number.MAX_SAFE_INTEGER },
@@ -1328,7 +1397,20 @@ const aicTacticsFields = new Set(["RecruitPolicy", "RecruitProbSortieDefault", "
   "AttackTargetPolicy", "AttackTargetCommitment", "AttackActivation", "ProvocationRules", "AttackPreparation",
   "RaidTargetPolicy", "RaidGroupCount", "RaidMinGroupSize", "RaidFocus", "RaidRiskTolerance", "RaidEnemyScope",
   "SafeSiegePlacement", "ActualSiegeResourcePayment", "CoordinatedSiegeHarassment", "SiegeHarassMinEngines",
-  "LargerSiegeForces", "SiegeForceMax"]);
+  "LargerSiegeForces"]);
+// AIC Tactics fields the module no longer reads; dropped when a file loads.
+const retiredAicFields = ["SiegeForceMax", "AICTactics_LordHuntSwitchPercent", "AICTactics_PatrolOrders",
+  "AICTactics_PatrolFormation", "AICTactics_PatrolSpacing"];
+
+// Brings the fields of older AIC Tactics versions to the current ones.
+function upgradeAicFields(aic) {
+  if (!aic) return;
+  const orders = aic.AICTactics_PatrolOrders;
+  if (aic.AICTactics_PatrolMode == null && orders != null) {
+    aic.AICTactics_PatrolMode = orders !== "AllGroups" ? "Vanilla" : aic.AICTactics_PatrolFormation === "Routes" ? "Routes" : "Spread";
+  }
+  for (const key of retiredAicFields) delete aic[key];
+}
 const isAicTacticsField = key => key.startsWith("AICTactics_") || aicTacticsFields.has(key);
 const tacticsTopic = ({ key, path }) => isOptionalCharacterPath(path, key) ? optionalCharacterFields[key].topic : undefined;
 
@@ -1355,7 +1437,8 @@ function placeOptionalCharacterFields(flat) {
   return flat.flatMap(row => {
     const prefix = row.path.slice(0, -row.key.length);
     const fields = optionalCharacterSpecs
-      .filter(spec => spec.after === row.key && isOptionalCharacterPath(prefix + spec.key, spec.key) && optionalFieldShown(spec, row.parent))
+      .filter(spec => spec.after === row.key && isOptionalCharacterPath(prefix + spec.key, spec.key) && optionalFieldShown(spec, row.parent)
+        && !(spec.folded && targetState(row.parent)))
       .map(({ key }) => ({ key, value: row.parent[key], parent: row.parent, path: prefix + key }));
     return [row, ...fields];
   });
@@ -1431,7 +1514,7 @@ function aicTacticsProblems(aic) {
   }
 
   if (aic.AttackPreparation === "DuringAttack") {
-    for (const [key, maximum] of Object.entries({ AttUnitPatrolGroupsCount: 2, AttUnitBackupGroupsCount: 3, AttUnitSiegeDefGroupsCount: 2, AttMainGroupsCount: 8 })) {
+    for (const [key, maximum] of Object.entries(groupCountLimits)) {
       if (!Number.isInteger(aic[key]) || aic[key] > maximum) add("AttackPreparation", "character:problem_group_capacity", { field: key, value: maximum });
     }
   }
@@ -1523,9 +1606,11 @@ function createChoiceSelect(field, choices, selected, emptyKey, recordKey) {
   for (const choice of all) {
     const option = new Option("", choice === undefined ? "" : typeof choice === "symbol" ? "record" : String(choice), false, Object.is(choice, selected));
     const key = choice === undefined ? emptyKey : typeof choice === "symbol" ? recordKey : choiceLabel(field, choice);
+    const marker = choice === undefined ? null : Object.is(choice, field.vanilla) ? "character:vanilla_value"
+      : Object.is(choice, field.absent) ? "character:default_value" : null;
     if (!key) option.textContent = trCharacter("character:unsupported_value") + String(choice);
-    else if (field.vanilla !== undefined && Object.is(choice, field.vanilla)) {
-      globalThis.toolkitI18n.bindText(option, () => trCharacter("character:vanilla_value", { value: trCharacter(key) }));
+    else if (marker) {
+      globalThis.toolkitI18n.bindText(option, () => trCharacter(marker, { value: trCharacter(key) }));
     } else {
       option.textContent = trCharacter(key);
       option.dataset.i18n = key;
@@ -1735,9 +1820,46 @@ function createSubvalueField(part, owner, changed, remove) {
   return row;
 }
 
+// The Target dropdown for `state` (targetState of `aic`), with Keep target,
+// the fallback of Last attacker and a Provocation record below it.
+function createTargetInput(aic, state) {
+  const natives = optionPools[fieldPools.TargetChoice];
+  const choices = [...natives, ...tacticsTargets];
+  const input = createChoiceSelect({ values: choices }, choices, state.target, null, null);
+  const write = (target, keep) => {
+    const inUse = fieldsInUse(optionalCharacterSpecs, aic);
+    writeTargetPolicy(aic, target, keep);
+    clearUnusedFields(optionalCharacterSpecs, aic, inUse);
+    rejectedDrafts.delete("AttackTargetPolicy");
+    rejectedDrafts.delete("AttackTargetCommitment");
+    renderInPlace();
+  };
+  input.onchange = () => {
+    const target = input.choices[input.selectedIndex];
+    write(target, state.keep === "SwitchDuringAttack" && tacticsTargets.includes(target) ? "PerAttack" : state.keep);
+  };
+  input.dataset.optionalCharacterField = "AttackTargetPolicy";
+  const body = input.subvalues = document.createElement("div");
+  body.className = "characterSubvalues";
+  const keeps = [...(tacticsTargets.includes(state.target) ? [] : ["SwitchDuringAttack"]), "PerAttack", "UntilDefeated"];
+  body.appendChild(createSubvalueField({ key: "keep", name: "KeepTarget", values: keeps }, state, () => write(state.target, state.keep)));
+  if (state.target === "LastAggressor") {
+    body.appendChild(createSubvalueField({ key: "TargetChoice", name: "TargetChoice_Fallback", values: natives }, aic, updateHeaderInfo));
+  }
+  const policy = aic.AttackTargetPolicy;
+  if (isRecord(policy) && policy.Provocation != null) {
+    body.appendChild(createSubvalueField(policyProvocation, policy, updateHeaderInfo, () => {
+      delete policy.Provocation;
+      renderInPlace();
+    }));
+  }
+  return input;
+}
+
 function createOptionalCharacterInput(key, value, parent) {
   const field = optionalCharacterFields[key];
-  const inherit = field.moduleSetting || !isAicTacticsField(key) ? "character:module_setting" : "common:state.vanilla";
+  const inherit = field.launcher ? "character:launcher_setting"
+    : field.moduleSetting || !isAicTacticsField(key) ? "character:module_setting" : "common:state.vanilla";
   const compound = Boolean(field.parts || field.item);
   let body = null;
   const pending = rejectedDrafts.get(key);
@@ -1862,6 +1984,8 @@ let pluginSwitches = pluginsOn();
 
 function prepareOutputData() {
   let output = JSON.parse(JSON.stringify(data));
+  // One patrol group; AIC Tactics splits it into more.
+  if (output.aic) output.aic.AttUnitPatrolGroupsCount = output.aic.AttUnitPatrolMax > 0 ? 1 : 0;
 
   if (!pluginSwitches.toggleOx) {
     Object.keys(output.aic).forEach(k => {

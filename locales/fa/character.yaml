@@ -35,8 +35,10 @@ population_groups_of_16: جمعیت / گروه‌های ۱۶تایی
 movement: حرکت
 optional_override: برای استفاده از پیش‌فرض ماژول نصب‌شده، کادر را خالی بگذارید. مقدار تعیین‌شده برای همین شخصیت اعمال می‌شود.
 module_setting: تنظیم ماژول
+launcher_setting: استفاده از تنظیم لانچر
 optional_vanilla: برای رفتار خود بازی این فیلد را خالی بگذارید. مقدار واردشده برای این شخصیت اعمال می‌شود.
 vanilla_value: '{{value}} (اصلی)'
+default_value: '{{value}} (پیش‌فرض)'
 custom: مقادیر دلخواه
 percentages: درصدها
 combined_rule: قاعدهٔ ترکیبی

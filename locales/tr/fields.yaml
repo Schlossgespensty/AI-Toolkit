@@ -230,9 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: 'Arap kılıçlı: ilk rol'
 AIVTroops_Movement_ArabianSwordsman: 'Arap kılıçlı: hareket'
 AIVTroops_InitialRole_FireThrower: 'Ateş atıcı: ilk rol'
 AIVTroops_Movement_FireThrower: 'Ateş atıcı: hareket'
-AICTactics_PatrolOrders: Devriye grubu emirleri
-AICTactics_PatrolFormation: Devriye düzeni
-AICTactics_PatrolSpacing: Devriye aralığı
+AICTactics_PatrolMode: Devriye modu
 BuildingRepairInterval: Bina onarım aralığı (sn)
 BuildingRepairMinimumGold: Bina onarımı için asgari altın
 RecruitPolicy: Asker toplama kuralı
@@ -253,41 +251,41 @@ ActualSiegeResourcePayment: Kuşatma araçlarının kaynak bedelini öde
 CoordinatedSiegeHarassment: Eşgüdümlü kuşatma tacizi
 SiegeHarassMinEngines: Taciz için gereken en az araç
 LargerSiegeForces: Daha büyük kuşatma kuvveti
-SiegeForceMax: Taarruzda azami kuşatma aracı
-AICTactics_SiegeTowerCrew: Kuşatma kulesi mürettebatı
-AICTactics_PatrolExtraGroups: Ek saldırı devriyeleri
-AICTactics_PatrolMinSize: En küçük devriye grubu
-AICTactics_PatrolRadius: Devriye yarıçapı (kare)
-AICTactics_SiegeScreen: Kuşatma eskortu emirleri
-AICTactics_SiegeScreenForward: Kuşatma eskortu ön mesafesi (kare)
-AICTactics_SiegeScreenExtraGroups: Ek kuşatma eskort grupları
+AICTactics_SiegeTowerCrew: Kuşatma kulesi ekibi
+AICTactics_BuildingParts: Bina payı
+AICTactics_PatrolExtraGroups: Ek devriye grupları
+AICTactics_PatrolMinSize: Asgari grup boyutu
+AICTactics_PatrolRadius: Halka mesafesi (kare)
+AICTactics_SiegeScreen: Kuşatma savunması eşliği
+AICTactics_SiegeScreenForward: Kuşatma savunması önü (kare)
+AICTactics_SiegeScreenExtraGroups: Ek kuşatma savunması grubu
 AttackPreparation: Saldırı hazırlığı
 AttackTargetPolicy: Saldırı hedefi seçimi
 AttackTargetCommitment: Saldırı hedefini koruma
 AttackActivation: Saldırı başlangıcı
 ProvocationRules: Kışkırtma eşikleri
-AICTactics_LordHuntRetarget: Kaçan lordu takip et
-AICTactics_LordHuntSiege: Takipte kuşatma hedefi
-AICTactics_LordHuntSwitchPercent: Takip hedefini değiştirme eşiği (%)
-AICTactics_LordHuntShare: Kaçan lordu kovalayan birlikler (%)
-AICTactics_LordHuntSplitShare: Takip müfrezesinin payı (%)
-AICTactics_AllyRelief: Müttefiklere birlik gönder
-AICTactics_AllyGoods: Müttefiklere malzeme gönder
-AICTactics_AllyGoldKeep: Müttefik desteğinde altın rezervi
-AICTactics_AllyRecruitGoldBuffer: Asker toplamak için istenecek ek altın
-AICTactics_AllyGoldSharePercent: Fazla altından müttefiklere ayrılan pay (%)
-AICTactics_AllyMonthlyGivePercent: Aylık yardım bütçesi (%)
-AICTactics_AllyArmySharePercent: Müttefik desteğine ayrılan ordu payı (%)
-AICTactics_AllyReliefGates: Destek birlikleri için müttefik kapılarını aç
-AICTactics_AllyReliefKeep: Destek birliklerini müttefik iç kalelerine yerleştir
-AICTactics_AllyReliefMinMonths: Desteğin asgari kalış süresi (ay)
-AICTactics_AllyReliefMaxMonths: 'Desteğin azami kalış süresi (ay)'
-AICTactics_AllyReliefEnds: 'Destek şu durumlarda döner'
-AICTactics_AllyReliefEnds_Threatened: 'Kendi yurdu tehdit altında'
-AICTactics_AllyReliefEnds_WaveReady: 'Kendi saldırısı ya da sonraki dalgası hazır'
-AICTactics_AllyReliefEnds_AllyCalm: 'Müttefik sakin'
-AICTactics_AllyReliefTopUp: 'Desteği yeni askerlerle tamamla'
-AICTactics_AllyReliefPauseMonths: 'Destekten sonra ara (ay)'
+AICTactics_LordHuntRetarget: Saklanan lordu izle
+AICTactics_LordHuntSiege: Bölünmede kuşatma hedefi
+AICTactics_LordHuntShare: Lord avı payı (%)
+AICTactics_LordHuntSplitShare: Bölünme payı (%)
+AICTactics_LordHuntBreachBuildings: Gedik sonrası bina payı
+AICTactics_AllyRelief: Müttefik asker desteği
+AICTactics_AllyGoods: Müttefik malı ve altını
+AICTactics_AllyGoldKeep: Altın rezervi
+AICTactics_AllyRecruitGoldBuffer: Asker alma altın payı
+AICTactics_AllyGoldSharePercent: Fazla altın (%)
+AICTactics_AllyMonthlyGivePercent: Aylık yardım sınırı (%)
+AICTactics_AllyArmySharePercent: Destek ordusu payı (%)
+AICTactics_AllyReliefGates: Müttefik sur kapılarını aç
+AICTactics_AllyReliefKeep: Müttefik iç kulesinde dur
+AICTactics_AllyReliefMinMonths: Asgari destek süresi (ay)
+AICTactics_AllyReliefMaxMonths: Azami destek süresi (ay)
+AICTactics_AllyReliefEnds: Destek şurada döner
+AICTactics_AllyReliefEnds_Threatened: Kendi kalesi tehdit altında
+AICTactics_AllyReliefEnds_WaveReady: Kendi saldırısı hazır
+AICTactics_AllyReliefEnds_AllyCalm: Müttefik sakin
+AICTactics_AllyReliefTopUp: Destek birliklerini tamamla
+AICTactics_AllyReliefPauseMonths: Destek bekleme süresi (ay)
 Tunneler: Tünelci
 ProvocationRules_ThreatPower: Tehdit gücü
 ProvocationRules_CombatTicks: Çatışma süresi (tik)
@@ -296,6 +294,8 @@ ProvocationRules_WindowTicks: Zaman aralığı (tik)
 AttackTargetPolicy_Choice: Rakip
 AttackTargetPolicy_UntilDefeated: Yenilene kadar
 AttackTargetPolicy_Provocation: Kışkırtma eşikleri
+KeepTarget: Hedefte kal
+TargetChoice_Fallback: Kimse saldırmadıysa
 RaidFocus_Food: Yiyecek (%)
 RaidFocus_Industry: Sanayi (%)
 RaidFocus_HighValue: Değerli binalar (%)

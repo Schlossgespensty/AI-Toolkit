@@ -578,7 +578,7 @@ button:disabled { cursor: default; }
   font: 1.4rem var(--font-data);
 }
 #characterWorkspace .field textarea { resize: vertical; }
-#characterWorkspace [data-optional-character-field][aria-invalid="true"] { border-color: var(--danger); }
+#characterWorkspace :is([data-optional-character-field], [data-aic-field], [data-group-count])[aria-invalid="true"] { border-color: var(--danger); }
 .characterSearch input::placeholder { color: var(--text-muted); }
 .characterControlActions {
   display: flex;

@@ -186,7 +186,7 @@ AttUnitMain3: Att Unit Main3
 AttUnitMain4: Att Unit Main4
 AttMaxDefault: Main troops before specialists
 AttMainGroupsCount: Att Main Groups Count
-TargetChoice: Target Choice
+TargetChoice: Target
 AIOxTethers_DisableInitialOxTether: AIOx Tethers Disable Initial Ox Tether
 AIOxTethers_Logic: AIOx Tethers Logic
 AIOxTethers_MaxOxTethers: AIOx Tethers Max Ox Tethers
@@ -230,9 +230,7 @@ AIVTroops_InitialRole_ArabianSwordsman: AIVTroops Initial Role Arabian Swordsman
 AIVTroops_Movement_ArabianSwordsman: AIVTroops Movement Arabian Swordsman
 AIVTroops_InitialRole_FireThrower: AIVTroops Initial Role Fire Thrower
 AIVTroops_Movement_FireThrower: AIVTroops Movement Fire Thrower
-AICTactics_PatrolOrders: Patrol group orders
-AICTactics_PatrolFormation: Patrol formation
-AICTactics_PatrolSpacing: Patrol spacing
+AICTactics_PatrolMode: Patrol mode
 BuildingRepairInterval: Building repair interval (s)
 BuildingRepairMinimumGold: Minimum gold for building repair
 RecruitPolicy: Recruitment policy
@@ -253,41 +251,41 @@ ActualSiegeResourcePayment: Pay siege resource costs
 CoordinatedSiegeHarassment: Coordinated siege harassment
 SiegeHarassMinEngines: Minimum engines for harassment
 LargerSiegeForces: Larger siege forces
-SiegeForceMax: Maximum assault siege engines
 AICTactics_SiegeTowerCrew: Siege tower crew
-AICTactics_PatrolExtraGroups: Additional attack patrol groups
-AICTactics_PatrolMinSize: Minimum patrol group size
-AICTactics_PatrolRadius: Patrol radius (tiles)
-AICTactics_SiegeScreen: Siege escort orders
-AICTactics_SiegeScreenForward: Siege escort lead (tiles)
-AICTactics_SiegeScreenExtraGroups: Additional siege escort groups
+AICTactics_BuildingParts: Building share
+AICTactics_PatrolExtraGroups: Extra patrol groups
+AICTactics_PatrolMinSize: Minimum group size
+AICTactics_PatrolRadius: Ring distance (tiles)
+AICTactics_SiegeScreen: Siege defence escort
+AICTactics_SiegeScreenForward: Siege defence lead (tiles)
+AICTactics_SiegeScreenExtraGroups: Extra siege defence groups
 AttackPreparation: Attack preparation
 AttackTargetPolicy: Attack targeting rule
 AttackTargetCommitment: Attack target retention
 AttackActivation: When to attack
 ProvocationRules: Provocation thresholds
-AICTactics_LordHuntRetarget: Pursue a fleeing lord
-AICTactics_LordHuntSiege: Siege target during pursuit
-AICTactics_LordHuntSwitchPercent: Pursuit retarget threshold (%)
-AICTactics_LordHuntShare: Troops sent after fleeing lord (%)
-AICTactics_LordHuntSplitShare: Pursuit detachment share (%)
-AICTactics_AllyRelief: Send troops to help allies
-AICTactics_AllyGoods: Supply allies with goods
-AICTactics_AllyGoldKeep: Gold reserve when helping allies
-AICTactics_AllyRecruitGoldBuffer: Extra gold to request for recruiting
-AICTactics_AllyGoldSharePercent: Share of spare gold for allies (%)
-AICTactics_AllyMonthlyGivePercent: Monthly aid budget (%)
-AICTactics_AllyArmySharePercent: Army share for allied relief (%)
-AICTactics_AllyReliefGates: Open allied gates for relief troops
-AICTactics_AllyReliefKeep: Station relief on allied keeps
-AICTactics_AllyReliefMinMonths: Minimum relief stay (months)
-AICTactics_AllyReliefMaxMonths: 'Maximum relief stay (months)'
-AICTactics_AllyReliefEnds: 'Relief returns home when'
-AICTactics_AllyReliefEnds_Threatened: 'Own home threatened'
-AICTactics_AllyReliefEnds_WaveReady: 'Own attack or next wave ready'
-AICTactics_AllyReliefEnds_AllyCalm: 'Ally calm'
-AICTactics_AllyReliefTopUp: 'Refill relief with new recruits'
-AICTactics_AllyReliefPauseMonths: 'Pause after relief (months)'
+AICTactics_LordHuntRetarget: Follow hiding lord
+AICTactics_LordHuntSiege: Siege target on split
+AICTactics_LordHuntShare: Lord hunt share (%)
+AICTactics_LordHuntSplitShare: Split share (%)
+AICTactics_LordHuntBreachBuildings: Building share after breach
+AICTactics_AllyRelief: Ally troop relief
+AICTactics_AllyGoods: Ally goods and gold
+AICTactics_AllyGoldKeep: Gold reserve
+AICTactics_AllyRecruitGoldBuffer: Recruit gold buffer
+AICTactics_AllyGoldSharePercent: Spare gold (%)
+AICTactics_AllyMonthlyGivePercent: Monthly gift limit (%)
+AICTactics_AllyArmySharePercent: Relief army share (%)
+AICTactics_AllyReliefGates: Open ally gatehouses
+AICTactics_AllyReliefKeep: Station on ally keep
+AICTactics_AllyReliefMinMonths: Min relief stay (months)
+AICTactics_AllyReliefMaxMonths: Max relief stay (months)
+AICTactics_AllyReliefEnds: Relief returns when
+AICTactics_AllyReliefEnds_Threatened: Own castle threatened
+AICTactics_AllyReliefEnds_WaveReady: Own attack ready
+AICTactics_AllyReliefEnds_AllyCalm: Ally calm
+AICTactics_AllyReliefTopUp: Refill relief troops
+AICTactics_AllyReliefPauseMonths: Relief cooldown (months)
 Tunneler: Tunneler
 ProvocationRules_ThreatPower: Threat power
 ProvocationRules_CombatTicks: Fight duration (ticks)
@@ -296,6 +294,8 @@ ProvocationRules_WindowTicks: Time window (ticks)
 AttackTargetPolicy_Choice: Opponent
 AttackTargetPolicy_UntilDefeated: Until defeated
 AttackTargetPolicy_Provocation: Provocation thresholds
+KeepTarget: Keep target
+TargetChoice_Fallback: If nobody attacked
 RaidFocus_Food: Food (%)
 RaidFocus_Industry: Industry (%)
 RaidFocus_HighValue: High value (%)

@@ -35,8 +35,10 @@ population_groups_of_16: Bevölkerung / angefangene 16er-Gruppen
 movement: Bewegung
 optional_override: Feld leeren, um den Standard des installierten Moduls zu verwenden. Ein gesetzter Wert gilt für diesen Charakter.
 module_setting: Moduleinstellung
+launcher_setting: Launcher-Einstellung verwenden
 optional_vanilla: Feld leer lassen für das Verhalten des Spiels. Ein gesetzter Wert gilt für diesen Charakter.
 vanilla_value: '{{value}} (Vanilla)'
+default_value: '{{value}} (Standard)'
 custom: Eigene Werte
 percentages: Prozentanteile
 combined_rule: Kombinierte Regel

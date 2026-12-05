@@ -35,8 +35,10 @@ population_groups_of_16: Población / grupos de 16
 movement: Movimiento
 optional_override: Vacía el campo para usar el valor predeterminado del módulo instalado. El valor indicado se aplica a este personaje.
 module_setting: Ajuste del módulo
+launcher_setting: Usar ajuste del lanzador
 optional_vanilla: Deja este campo vacío para el comportamiento del juego. Un valor explícito se aplica a este personaje.
 vanilla_value: '{{value}} (original)'
+default_value: '{{value}} (predeterminado)'
 custom: Valores propios
 percentages: Porcentajes
 combined_rule: Regla combinada
