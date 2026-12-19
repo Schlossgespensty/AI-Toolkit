@@ -863,6 +863,29 @@
   }
 
   async function saveFile() {
+    if (!state.filePath && window.ucpLibrary?.canAddCastle?.()) {
+      try {
+        const added = await window.ucpLibrary.addCastleDocument({
+          document: outputDocument(),
+          unchanged: false,
+          rethrow: true
+        });
+        if (!added) return false;
+        state.filePath = added.path;
+        state.format = 'aiv';
+        state.sourcePath = added.path;
+        state.sourceBytes = retainSourceBytes(added.sourceBytes);
+        setDirty(false);
+        const message = tr("castle:saved_value", { name: added.fileName });
+        setStatus(message);
+        showSaveNotice(`✓ ${message}`);
+        return true;
+      } catch (err) {
+        alert(tr("castle:could_not_save_aiv_castle_value", { message: err.message }));
+        showSaveNotice(tr("castle:castle_was_not_saved"), 'error');
+        return false;
+      }
+    }
     if (!state.filePath || !/\.(aiv|aivjson|aijson)$/i.test(state.filePath)) return saveAs();
     try {
       const result = await window.electronAPI.quickSaveFile({

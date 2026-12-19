@@ -189,6 +189,8 @@ function detachProjectUnlessShown() {
   const projectPath = window.ucpLibrary?.getState?.().loadedProject?.characterPath;
   if (projectPath && (compareDocuments || [activeDocument]).some(entry => documentPath(entry)
     && normalizedPath(documentPath(entry)) === normalizedPath(projectPath))) return;
+  if (!compareDocuments && !window.castleEditor?.getPath?.()
+    && window.ucpLibrary?.attachCharacterProject?.(currentFilePath)) return;
   window.ucpLibrary?.detachCastleProject?.();
 }
 

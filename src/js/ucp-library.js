@@ -191,6 +191,33 @@
     return state.library?.ais.find(ai => ai.key === state.loadedProject.aiKey) || state.loadedProject.ai || null;
   }
 
+  function canAddCastle() {
+    const ai = loadedAi();
+    return Boolean(state.loadedProject && ai && !ai.vanilla);
+  }
+
+  function attachCharacterProject(characterPath) {
+    if (!characterPath || !state.library?.ais?.length) return false;
+    const ai = state.library.ais.find(candidate =>
+      !candidate.vanilla && candidate.characterPath && samePath(candidate.characterPath, characterPath));
+    if (!ai) return false;
+    state.loadedProject = {
+      aiKey: ai.key,
+      ai,
+      aiId: ai.id,
+      aiRoot: ai.rootPath,
+      owned: ai.owned,
+      characterPath: ai.characterPath,
+      castleFile: null,
+      castlePath: null
+    };
+    window.electronAPI.setDialogProject?.(ai.rootPath);
+    window.castleCostPanel?.loadProjectBalance?.();
+    populateCastleSwitcher(ai, null);
+    renderDetails();
+    return true;
+  }
+
   async function chooseDocumentDisposition(kind, operation) {
     const ai = loadedAi();
     if (!state.loadedProject || !ai) return 'separate';
@@ -234,10 +261,11 @@
     suggestedFileName = null,
     sourcePath = null,
     sourceBytes = null,
-    unchanged = true
+    unchanged = true,
+    rethrow = false
   } = {}) {
     const ai = loadedAi();
-    if (!state.loadedProject || !ai || state.busy) return null;
+    if (!state.loadedProject || !ai || ai.vanilla || state.busy) return null;
     const projectState = state.loadedProject;
     setBusy(true);
     setStatus(() => tr("library:adding_castle_to_value", { name: ai.name }));
@@ -259,7 +287,7 @@
       projectState.castleFile = result.fileName;
       projectState.castlePath = result.path;
       rememberProject();
-      await scan({ selectKey: projectState.aiKey, quiet: true });
+      await scan({ selectKey: state.selectedKey || projectState.aiKey, quiet: true });
       projectState.ai = loadedAi();
       populateCastleSwitcher(projectState.ai, result.fileName);
       renderDetails();
@@ -267,6 +295,7 @@
       return result;
     } catch (error) {
       setStatus(() => tr("library:could_not_add_castle_to_value_value", { name: ai.name, message: error.message }), 'error');
+      if (rethrow) throw error;
       return null;
     } finally {
       setBusy(false);
@@ -296,6 +325,14 @@
       els.castle.disabled = true;
       return;
     }
+    const selected = castles.find(castle => castle.fileName === selectedFile && canLoadCastle(castle));
+    if (!selected) {
+      const option = document.createElement('option');
+      option.value = '';
+      option.disabled = true;
+      option.textContent = tr("castle:new_castle");
+      els.castle.appendChild(option);
+    }
     for (const castle of castles) {
       const option = document.createElement('option');
       option.value = castle.fileName;
@@ -303,9 +340,7 @@
       option.disabled = !canLoadCastle(castle);
       els.castle.appendChild(option);
     }
-    const selected = castles.find(castle => castle.fileName === selectedFile && canLoadCastle(castle));
-    if (selected) els.castle.value = selected.fileName;
-    else els.castle.value = '';
+    els.castle.value = selected ? selected.fileName : '';
     const available = castles.some(canLoadCastle);
     els.castle.dataset.available = available ? 'true' : 'false';
     els.castle.disabled = state.busy || !available;
@@ -663,12 +698,12 @@
       projectState.castleFile = project.castle.fileName;
       projectState.castlePath = project.castle.path;
       rememberProject();
-      populateCastleSwitcher(ai, project.castle.fileName);
+      populateCastleSwitcher(loadedAi() || ai, project.castle.fileName);
       renderDetails();
       setStatus(() => tr('feedback:opened', {name:ai.name+' — '+(castle.slot == null ? castle.fileName : tr('feedback:castle_slot', {slot:castle.slot}))}), 'success');
       return true;
     } catch (error) {
-      populateCastleSwitcher(ai, projectState.castleFile);
+      populateCastleSwitcher(loadedAi() || ai, projectState.castleFile);
       setStatus(() => tr("library:could_not_switch_castle_value", { message: error.message }), 'error');
       return false;
     } finally {
@@ -778,6 +813,9 @@
     }
 
     if (window.characterEditor.saveAllowed && !window.characterEditor.saveAllowed()) return false;
+    if (!state.loadedProject.castleFile && !window.castleEditor?.getPath?.() && window.castleEditor?.isDirty?.()) {
+      if (!await window.castleEditor.saveFile()) return false;
+    }
     const character = window.characterEditor.prepareWrite();
     setBusy(true);
     setStatus(() => tr("library:updating_value_through_a_staging_folder", { name: ai.name }));
@@ -877,6 +915,10 @@
           setStatus(() => tr("library:the_last_ai_project_is_unavailable_in_this_installation_choose_a_project"));
         }
       }
+      if (!state.loadedProject && !window.castleEditor?.getPath?.()
+        && window.characterEditor?.getPath?.() && typeof attachCharacterProject === 'function') {
+        attachCharacterProject(window.characterEditor.getPath());
+      }
     } catch (error) {
       setStatus(() => tr("library:could_not_restore_the_ucp_installation_value", { message: error.message }), 'error');
     }
@@ -909,6 +951,8 @@
     switchCastle,
     showCastleMapping,
     detachCastleProject,
+    canAddCastle,
+    attachCharacterProject,
     chooseDocumentDisposition,
     addCharacterDocument,
     addCastleDocument,

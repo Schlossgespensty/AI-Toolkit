@@ -377,6 +377,56 @@ function replaceAiCharacter({ gameRoot, aiRoot, content }) {
   return { path: destination };
 }
 
+function ensureCastleLinked(root, fileName) {
+  const aivRoot = path.join(root, 'aiv');
+  const mappingPath = path.join(aivRoot, 'mapping.json');
+  let mapping = {};
+  let canUpdateMapping = true;
+  if (fs.existsSync(mappingPath)) {
+    try {
+      const parsed = readJson(mappingPath);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) mapping = parsed;
+      else canUpdateMapping = false;
+    } catch (_) {
+      canUpdateMapping = false;
+    }
+  }
+  if (canUpdateMapping) {
+    const lowerName = fileName.toLowerCase();
+    const alreadyMapped = Object.entries(mapping).some(([key, value]) => {
+      const match = String(key).match(/^castle_(\d+)$/i);
+      const slot = match ? Number(match[1]) : 0;
+      return slot >= 1 && slot <= 8 && typeof value === 'string' && value.toLowerCase() === lowerName;
+    });
+    if (!alreadyMapped) {
+      for (let slot = 1; slot <= 8; slot += 1) {
+        const slotKey = `castle_${slot}`;
+        const existingKey = Object.keys(mapping).find(key => key.toLowerCase() === slotKey);
+        const existingName = existingKey && typeof mapping[existingKey] === 'string' ? mapping[existingKey] : '';
+        const safe = existingName && path.basename(existingName) === existingName && /\.aiv$/i.test(existingName);
+        const candidate = safe ? path.join(aivRoot, existingName) : null;
+        const occupied = Boolean(candidate && (fs.existsSync(candidate) || fs.existsSync(candidate.replace(/\.aiv$/i, '.aivjson'))));
+        if (!occupied) {
+          if (existingKey && existingKey !== slotKey) delete mapping[existingKey];
+          mapping[slotKey] = fileName;
+          atomicWriteFile(mappingPath, `${JSON.stringify(mapping, null, 2)}\n`, 'utf8');
+          break;
+        }
+      }
+    }
+  }
+  const metaPath = path.join(root, 'meta.json');
+  if (fs.existsSync(metaPath)) {
+    try {
+      const meta = readJson(metaPath);
+      if (meta && typeof meta === 'object' && meta.switched && typeof meta.switched === 'object' && meta.switched.aiv === false) {
+        meta.switched.aiv = true;
+        atomicWriteFile(metaPath, `${JSON.stringify(meta, null, 2)}\n`, 'utf8');
+      }
+    } catch (_) {}
+  }
+}
+
 async function addAiCastle({
   gameRoot,
   aiRoot,
@@ -409,6 +459,7 @@ async function addAiCastle({
     sourceBytes,
     unchanged: Boolean(unchanged)
   });
+  ensureCastleLinked(root, safeName);
   return {
     path: destination,
     fileName: safeName,

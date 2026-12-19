@@ -724,20 +724,10 @@ ipcMain.handle('add-ai-document', async (event, request = {}) => {
     if (!/\.aiv$/i.test(fileName)) throw new Error('The selected castle does not have an AIV filename.');
   } else {
     fs.mkdirSync(aivRoot, { recursive: true });
-    const win = BrowserWindow.fromWebContents(event.sender);
-    const selection = await dialog.showSaveDialog(win, {
-      title: 'Name the castle in the loaded AI',
-      defaultPath: path.join(aivRoot, 'New Castle.aiv'),
-      filters: [{ name: 'Stronghold AIV Castle', extensions: ['aiv'] }]
-    });
-    if (selection.canceled || !selection.filePath) return null;
-    const selectedPath = selection.filePath.toLowerCase().endsWith('.aiv')
-      ? selection.filePath
-      : `${selection.filePath}.aiv`;
-    if (path.resolve(path.dirname(selectedPath)).toLowerCase() !== path.resolve(aivRoot).toLowerCase()) {
-      throw new Error(`Choose a filename directly inside ${aivRoot}.`);
+    for (let n = 1; !fileName; n += 1) {
+      const candidate = `castle${n}.aiv`;
+      if (!fs.existsSync(path.join(aivRoot, candidate))) fileName = candidate;
     }
-    fileName = path.basename(selectedPath);
   }
 
   const destination = path.join(aivRoot, fileName);

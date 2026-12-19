@@ -174,7 +174,8 @@ pub fn castles(root: &Path) -> Value {
     if let Some(entries) = mapping.as_object() {
         for (key, value) in entries {
             if let (Some(slot), Some(file)) = (
-                key.strip_prefix("castle_")
+                key.to_ascii_lowercase()
+                    .strip_prefix("castle_")
                     .and_then(|v| v.parse::<u32>().ok()),
                 value.as_str(),
             ) {
@@ -690,13 +691,83 @@ pub fn castle_destination(request: &Value) -> Result<Value> {
         file_name: file.into()
     }))
 }
+fn ensure_castle_linked(root: &Path, file_name: &str) -> Result<()> {
+    let aiv_root = root.join("aiv");
+    let mapping_path = aiv_root.join("mapping.json");
+    let mapping = if mapping_path.exists() {
+        storage::read_json(&mapping_path)
+            .ok()
+            .and_then(|value| value.as_object().cloned())
+    } else {
+        Some(serde_json::Map::new())
+    };
+    if let Some(mut map) = mapping {
+        let already_mapped = map.iter().any(|(key, value)| {
+            key.to_ascii_lowercase()
+                .strip_prefix("castle_")
+                .and_then(|slot| slot.parse::<u32>().ok())
+                .is_some_and(|slot| (1..=8).contains(&slot))
+                && value
+                    .as_str()
+                    .is_some_and(|name| name.eq_ignore_ascii_case(file_name))
+        });
+        if !already_mapped {
+            for slot in 1..=8 {
+                let slot_key = format!("castle_{slot}");
+                let existing_key = map
+                    .keys()
+                    .find(|key| key.eq_ignore_ascii_case(&slot_key))
+                    .cloned();
+                let occupied = existing_key
+                    .as_ref()
+                    .and_then(|key| map.get(key))
+                    .and_then(|value| value.as_str())
+                    .filter(|name| {
+                        storage::safe_name(name).is_ok()
+                            && name.to_ascii_lowercase().ends_with(".aiv")
+                    })
+                    .is_some_and(|name| {
+                        let candidate = aiv_root.join(name);
+                        candidate.is_file() || candidate.with_extension("aivjson").is_file()
+                    });
+                if !occupied {
+                    if let Some(old_key) = existing_key {
+                        if old_key != slot_key {
+                            map.remove(&old_key);
+                        }
+                    }
+                    map.insert(slot_key, json!(file_name));
+                    json_write(&mapping_path, &Value::Object(map))?;
+                    break;
+                }
+            }
+        }
+    }
+    let meta_path = root.join("meta.json");
+    if meta_path.is_file() {
+        if let Ok(mut meta) = storage::read_json(&meta_path) {
+            if meta
+                .get("switched")
+                .and_then(|switched| switched.get("aiv"))
+                .and_then(Value::as_bool)
+                == Some(false)
+            {
+                meta["switched"]["aiv"] = json!(true);
+                json_write(&meta_path, &meta)?;
+            }
+        }
+    }
+    Ok(())
+}
 pub fn add_castle(request: &Value) -> Result<Value> {
+    let root = project_root(request)?;
     let info = castle_destination(request)?;
     if info["exists"] == true && request["overwrite"] != true {
         return Err(crate::error::Error::new("castle_already_exists"));
     }
     let path = Path::new(text(&info, "path"));
     storage::atomic_write(path, &decoded(request, "castleBase64")?)?;
+    ensure_castle_linked(&root, text(&info, "fileName"))?;
     Ok(info)
 }
 pub fn replace_portrait(request: &Value) -> Result<Value> {

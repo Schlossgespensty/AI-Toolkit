@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.9 - 2026-12-19
+
+### Fixed
+
+- Castle editor: saving a new castle built while editing an AI character now
+  saves directly into that AI's `aiv` folder, maps it to the first free castle
+  slot in `aiv/mapping.json`, and enables `switched.aiv` in `meta.json` when it
+  was off.
+
 ## 0.14.8 - 2026-12-12
 
 ### Fixed
